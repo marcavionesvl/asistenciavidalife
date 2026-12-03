@@ -529,7 +529,7 @@
   <canvas id="canvasCaptura" class="capture-hidden"></canvas>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxc-WRtorZkTRbH2JTBUiE3jCuI20_w-I_V5W_OAROzVkK2-Fc6ahLx049sRmJLvp87fA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyeYdqNErMXtyyXU08agUAllvnvo_6hWm50nRBSSKN-JAq4eO40u7I1KMnK-auXNdHC/exec";
     const STORAGE_KEY = "vidalife_asistencia_registros_v3";
     const LOGO_URL = "https://www.image2url.com/r2/default/images/1796253289503-8851a3bf-d3b7-421e-b26d-e586d39b559f.png";
 
@@ -702,7 +702,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
       } catch (e) {
-        // Si localStorage alcanza su límite por fotos, mantiene los 15 más recientes
         localStorage.setItem(STORAGE_KEY, JSON.stringify(lista.slice(0, 15)));
       }
     }
