@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Control de Asistencia — VIDA LIFE INTERNATIONAL</title>
+  <style>
+    :root {
+      --primary: #0b3c78;
+      --primary-dark: #07274f;
+      --accent: #c81e2b;
+      --accent-dark: #9e141f;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #5c6b7a;
+      --border: #d9e2ec;
+      --ok-bg: #e6f6ec;
+      --ok-text: #14532d;
+      --warn-bg: #fff8e6;
+      --warn-text: #7c4a03;
+      --err-bg: #fdecec;
+      --err-text: #841818;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary) 170px, var(--bg) 170px);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(7, 39, 79, 0.14);
+      border-top: 5px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .clock-box {
+      text-align: right;
+    }
+
+    .clock-time {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .row-inline {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      flex: 1 1 200px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: transform 0.06s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e6ecf2;
+      color: var(--primary-dark);
+    }
+
+    .btn-entrada {
+      flex: 1 1 180px;
+      background: #15803d;
+      color: #ffffff;
+      padding: 14px 18px;
+      font-size: 1rem;
+    }
+
+    .btn-entrada:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-salida {
+      flex: 1 1 180px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 14px 18px;
+      font-size: 1rem;
+    }
+
+    .btn-salida:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+
+    .worker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .worker-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .worker-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .status-banner.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .status-banner.err {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-entrada {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .badge-salida {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    a.map-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a.map-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="brand">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="10" fill="#0b3c78" />
+          <path d="M11 13h6l5 13 5-13h6l-8 20h-4L11 13z" fill="#ffffff" />
+          <circle cx="34" cy="11" r="5" fill="#c81e2b" />
+        </svg>
+        <div>
+          <div class="brand-title">VIDA LIFE INTERNATIONAL</div>
+          <div class="brand-sub">Control de Asistencia Laboral con GPS</div>
+        </div>
+      </div>
+      <div class="clock-box">
+        <div id="clockTime" class="clock-time">--:--:--</div>
+        <div id="clockDate" class="clock-date">Cargando fecha...</div>
+      </div>
+    </header>
+
+    <section id="loginSection" class="card">
+      <h2 class="card-title">Ingreso de Trabajador</h2>
+      <form id="loginForm" class="row-inline">
+        <input
+          id="claveInput"
+          type="password"
+          placeholder="Ingresa tu clave personal (ej. VL1001)"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit" class="btn-primary">Ingresar</button>
+      </form>
+      <div id="loginMsg" class="status-banner"></div>
+    </section>
+
+    <section id="appSection" class="card hidden">
+      <div class="row-inline" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 class="card-title" style="margin-bottom: 0;">Ficha del Trabajador</h2>
+        <button id="logoutBtn" type="button" class="btn-secondary">Cerrar sesión</button>
+      </div>
+
+      <div class="worker-grid">
+        <div>
+          <div class="worker-label">Código</div>
+          <div id="workerCodigo" class="worker-value">-</div>
+        </div>
+        <div>
+          <div class="worker-label">Documento</div>
+          <div id="workerDocumento" class="worker-value">-</div>
+        </div>
+        <div>
+          <div class="worker-label">Apellidos y Nombres</div>
+          <div id="workerNombres" class="worker-value">-</div>
+        </div>
+      </div>
+
+      <div class="row-inline">
+        <button id="btnEntrada" type="button" class="btn-entrada">Registrar ENTRADA</button>
+        <button id="btnSalida" type="button" class="btn-salida">Registrar SALIDA</button>
+      </div>
+
+      <div id="statusBanner" class="status-banner"></div>
+    </section>
+
+    <section id="historySection" class="card hidden">
+      <h2 class="card-title">Mis Marcaciones</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Fecha y Hora</th>
+              <th>Estado GPS</th>
+              <th>Ubicación</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbyeYdqNErMXtyyXU08agUAllvnvo_6hWm50nRBSSKN-JAq4eO40u7I1KMnK-auXNdHC/exec";
+    const STORAGE_RECORDS_KEY = "vidalife_marcaciones_v2";
+    const STORAGE_SESSION_KEY = "vidalife_sesion_v2";
+
+    const PERSONAL_AUTORIZADO = {
+      VL1001: { codigo: "VL1001", documento: "40000001", nombres: "PEREZ GOMEZ, JUAN CARLOS" },
+      VL1002: { codigo: "VL1002", documento: "40000002", nombres: "TORRES QUISPE, MARIA ELENA" },
+      VL1003: { codigo: "VL1003", documento: "40000003", nombres: "MENDOZA RIOS, LUIS ALBERTO" }
+    };
+
+    const clockTimeEl = document.getElementById("clockTime");
+    const clockDateEl = document.getElementById("clockDate");
+    const loginSection = document.getElementById("loginSection");
+    const appSection = document.getElementById("appSection");
+    const historySection = document.getElementById("historySection");
+    const loginForm = document.getElementById("loginForm");
+    const claveInput = document.getElementById("claveInput");
+    const loginMsg = document.getElementById("loginMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const btnEntrada = document.getElementById("btnEntrada");
+    const btnSalida = document.getElementById("btnSalida");
+    const statusBanner = document.getElementById("statusBanner");
+    const historyBody = document.getElementById("historyBody");
+
+    let currentUser = null;
+
+    function updateClock() {
+      const now = new Date();
+      clockTimeEl.textContent = now.toLocaleTimeString("es-PE", { hour12: false });
+      clockDateEl.textContent = now.toLocaleDateString("es-PE", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function showBanner(el, type, text) {
+      el.className = `status-banner show ${type}`;
+      el.textContent = text;
+    }
+
+    function hideBanner(el) {
+      el.className = "status-banner";
+      el.textContent = "";
+    }
+
+    function getAllRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveRecord(record) {
+      const records = getAllRecords();
+      records.unshift(record);
+      localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
+    }
+
+    function renderMyRecords() {
+      if (!currentUser) return;
+      const mine = getAllRecords().filter((r) => r.documento === currentUser.documento);
+      historyBody.innerHTML = "";
+
+      if (mine.length === 0) {
+        historyBody.innerHTML = `<tr><td colspan="4" style="color:#5c6b7a;text-align:center;">Aún no tienes marcaciones registradas en este dispositivo.</td></tr>`;
+        return;
+      }
+
+      mine.forEach((item) => {
+        const tr = document.createElement("tr");
+        const badgeClass = item.tipo === "ENTRADA" ? "badge-entrada" : "badge-salida";
+        const hasCoords = item.gpsLat !== "" && item.gpsLng !== "" && item.gpsLat != null && item.gpsLng != null;
+        const mapHtml = hasCoords
+          ? `<a class="map-link" href="https://www.google.com/maps?q=${item.gpsLat},${item.gpsLng}" target="_blank" rel="noopener noreferrer">Ver mapa</a>`
+          : "Sin ubicación";
+
+        tr.innerHTML = `
+          <td><span class="badge ${badgeClass}">${item.tipo}</span></td>
+          <td>${item.fechaHora}</td>
+          <td>${item.gpsEstado}</td>
+          <td>${mapHtml}</td>
+        `;
+        historyBody.appendChild(tr);
+      });
+    }
+
+    function activateSession(user) {
+      currentUser = user;
+      sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
+      document.getElementById("workerCodigo").textContent = user.codigo;
+      document.getElementById("workerDocumento").textContent = user.documento;
+      document.getElementById("workerNombres").textContent = user.nombres;
+
+      loginSection.classList.add("hidden");
+      appSection.classList.remove("hidden");
+      historySection.classList.remove("hidden");
+      hideBanner(statusBanner);
+      renderMyRecords();
+    }
+
+    function logout() {
+      currentUser = null;
+      sessionStorage.removeItem(STORAGE_SESSION_KEY);
+      claveInput.value = "";
+      appSection.classList.add("hidden");
+      historySection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+      hideBanner(loginMsg);
+    }
+
+    function getCurrentLocation() {
+      return new Promise((resolve) => {
+        if (!("geolocation" in navigator)) {
+          resolve({
+            gpsLat: "",
+            gpsLng: "",
+            gpsPrecision: "",
+            gpsEstado: "GPS no soportado"
+          });
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            resolve({
+              gpsLat: pos.coords.latitude.toFixed(6),
+              gpsLng: pos.coords.longitude.toFixed(6),
+              gpsPrecision: Math.round(pos.coords.accuracy),
+              gpsEstado: `OK (±${Math.round(pos.coords.accuracy)} m)`
+            });
+          },
+          (err) => {
+            const reason = err.code === 1
+              ? "Permiso denegado"
+              : err.code === 2
+              ? "Señal no disponible"
+              : "Tiempo agotado";
+            resolve({
+              gpsLat: "",
+              gpsLng: "",
+              gpsPrecision: "",
+              gpsEstado: reason
+            });
+          },
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        );
+      });
+    }
+
+    async function handleMark(tipo) {
+      if (!currentUser) return;
+      btnEntrada.disabled = true;
+      btnSalida.disabled = true;
+      showBanner(statusBanner, "warn", `Obteniendo ubicación GPS y registrando ${tipo}...`);
+
+      const now = new Date();
+      const fechaHora = now.toLocaleString("es-PE", { hour12: false });
+      const gps = await getCurrentLocation();
+
+      const payload = {
+        id: `VL-${now.getTime()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+        codigo: currentUser.codigo,
+        documento: currentUser.documento,
+        nombres: currentUser.nombres,
+        tipo,
+        fechaHora,
+        timestampIso: now.toISOString(),
+        gpsLat: gps.gpsLat,
+        gpsLng: gps.gpsLng,
+        gpsPrecision: gps.gpsPrecision,
+        gpsEstado: gps.gpsEstado
+      };
+
+      saveRecord(payload);
+      renderMyRecords();
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        showBanner(
+          statusBanner,
+          "ok",
+          `${tipo} registrada (${fechaHora}) — Estado GPS: ${gps.gpsEstado}. Enviada a Google Sheets.`
+        );
+      } catch (err) {
+        showBanner(
+          statusBanner,
+          "warn",
+          `${tipo} guardada en el dispositivo (${fechaHora}), pero hubo un fallo de red al enviar a Sheets: ${err.message}`
+        );
+      } finally {
+        btnEntrada.disabled = false;
+        btnSalida.disabled = false;
+      }
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const key = claveInput.value.trim().toUpperCase();
+      const user = PERSONAL_AUTORIZADO[key];
+      if (!user) {
+        showBanner(loginMsg, "err", "Clave no reconocida. Verifica tu clave personal.");
+        return;
+      }
+      activateSession(user);
+    });
+
+    logoutBtn.addEventListener("click", logout);
+    btnEntrada.addEventListener("click", () => handleMark("ENTRADA"));
+    btnSalida.addEventListener("click", () => handleMark("SALIDA"));
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const savedSession = sessionStorage.getItem(STORAGE_SESSION_KEY);
+    if (savedSession) {
+      try {
+        const parsed = JSON.parse(savedSession);
+        if (parsed && PERSONAL_AUTORIZADO[parsed.codigo]) {
+          activateSession(PERSONAL_AUTORIZADO[parsed.codigo]);
+        }
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>
