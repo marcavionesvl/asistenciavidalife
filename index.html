@@ -4,263 +4,336 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
-  <title>Control de Asistencia — VIDA LIFE INTERNATIONAL</title>
+  <title>Control de Asistencia VIDA LIFE INTERNATIONAL</title>
   <style>
     :root {
-      --primary: #0b3c78;
-      --primary-dark: #07274f;
-      --accent: #c81e2b;
-      --accent-dark: #9e141f;
-      --bg: #f3f6fa;
-      --card: #ffffff;
-      --text: #16202a;
-      --muted: #5c6b7a;
-      --border: #d9e2ec;
-      --ok-bg: #e6f6ec;
-      --ok-text: #14532d;
-      --warn-bg: #fff8e6;
-      --warn-text: #7c4a03;
-      --err-bg: #fdecec;
-      --err-text: #841818;
+      --rojo: #c8102e;
+      --rojo-oscuro: #990a22;
+      --azul: #0b2d6b;
+      --azul-claro: #1849a3;
+      --blanco: #ffffff;
+      --gris-fondo: #f3f6fb;
+      --gris-borde: #d6dfed;
+      --texto: #162238;
+      --texto-suave: #556582;
+      --exito-bg: #e7f6ed;
+      --exito-txt: #146c38;
+      --error-bg: #fdeaea;
+      --error-txt: #a61b1b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, var(--primary) 0%, var(--primary) 170px, var(--bg) 170px);
-      color: var(--text);
+      background: var(--gris-fondo);
+      color: var(--texto);
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .container {
-      max-width: 760px;
+    .app {
+      max-width: 680px;
       margin: 0 auto;
     }
 
-    .header-card {
-      background: var(--card);
+    .header {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 65%, var(--rojo) 100%);
+      color: var(--blanco);
       border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: 0 8px 24px rgba(7, 39, 79, 0.14);
-      border-top: 5px solid var(--accent);
+      padding: 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: 14px;
-      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(11, 45, 107, 0.18);
+      border-bottom: 4px solid var(--rojo);
+      margin-bottom: 14px;
     }
 
-    .brand {
+    .logo-box {
+      width: 110px;
+      height: 110px;
+      min-width: 110px;
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: 2px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.85);
     }
 
-    .brand-title {
-      font-size: 1.15rem;
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.25);
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-info h1 {
+      font-size: 1.08rem;
       font-weight: 800;
-      color: var(--primary);
       letter-spacing: 0.3px;
+      line-height: 1.25;
+      text-transform: uppercase;
     }
 
-    .brand-sub {
+    .header-info p {
       font-size: 0.82rem;
-      color: var(--muted);
+      opacity: 0.92;
+      margin-top: 4px;
     }
 
-    .clock-box {
-      text-align: right;
+    .reloj-bar {
+      background: var(--blanco);
+      border: 1px solid var(--gris-borde);
+      border-left: 5px solid var(--rojo);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .clock-time {
-      font-size: 1.25rem;
+    .hora-actual {
+      font-size: 1.35rem;
       font-weight: 800;
-      color: var(--primary-dark);
-      font-variant-numeric: tabular-nums;
+      color: var(--azul);
     }
 
-    .clock-date {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-transform: capitalize;
+    .fecha-actual {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      font-weight: 600;
     }
 
     .card {
-      background: var(--card);
+      background: var(--blanco);
+      border: 1px solid var(--gris-borde);
       border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .card-title {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--azul);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gris-fondo);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title span.tag-rojo {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .form-group {
       margin-bottom: 12px;
     }
 
-    .row-inline {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--texto);
+      margin-bottom: 5px;
     }
 
+    input[type="text"],
     input[type="password"],
-    input[type="text"] {
-      flex: 1 1 200px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--gris-borde);
       border-radius: 10px;
-      font-size: 1rem;
-      color: var(--text);
+      font-size: 0.96rem;
+      color: var(--texto);
+      background: #fafcff;
       outline: none;
+      transition: border-color 0.2s;
     }
 
-    input:focus {
-      border-color: var(--primary);
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: var(--azul-claro);
+      background: var(--blanco);
+    }
+
+    .ficha-usuario {
+      background: #f4f7fc;
+      border: 1px solid var(--gris-borde);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ficha-fila {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #dce5f2;
+      font-size: 0.88rem;
+    }
+
+    .ficha-fila:last-child {
+      border-bottom: none;
+    }
+
+    .ficha-etiqueta {
+      color: var(--texto-suave);
+      font-weight: 600;
+    }
+
+    .ficha-valor {
+      color: var(--azul);
+      font-weight: 800;
+      text-align: right;
     }
 
     button {
-      cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 12px 18px;
+      padding: 12px 14px;
       font-size: 0.95rem;
       font-weight: 700;
-      transition: transform 0.06s ease, opacity 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
     }
 
-    button:active:not(:disabled) {
+    button:active {
       transform: scale(0.99);
     }
 
     button:disabled {
-      opacity: 0.55;
+      opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
+    .btn-azul {
+      background: var(--azul);
+      color: var(--blanco);
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-dark);
+    .btn-azul:hover {
+      background: var(--azul-claro);
     }
 
-    .btn-secondary {
-      background: #e6ecf2;
-      color: var(--primary-dark);
+    .btn-full {
+      width: 100%;
     }
 
-    .btn-entrada {
-      flex: 1 1 180px;
-      background: #15803d;
-      color: #ffffff;
-      padding: 14px 18px;
-      font-size: 1rem;
+    .top-acciones {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    .btn-entrada:hover:not(:disabled) {
-      background: #166534;
+    .btn-salir {
+      background: #eef2f8;
+      color: var(--azul);
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border: 1px solid var(--gris-borde);
     }
 
-    .btn-salida {
-      flex: 1 1 180px;
-      background: var(--accent);
-      color: #ffffff;
-      padding: 14px 18px;
-      font-size: 1rem;
-    }
-
-    .btn-salida:hover:not(:disabled) {
-      background: var(--accent-dark);
-    }
-
-    .worker-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-      background: #f8fafc;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .worker-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .worker-value {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .status-banner {
+    .alerta {
       margin-top: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 10px;
-      font-size: 0.9rem;
-      line-height: 1.4;
+      font-size: 0.88rem;
+      font-weight: 600;
       display: none;
+      line-height: 1.35;
     }
 
-    .status-banner.show {
+    .alerta.ok {
       display: block;
+      background: var(--exito-bg);
+      color: var(--exito-txt);
+      border: 1px solid #b6e3c6;
     }
 
-    .status-banner.ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
+    .alerta.err {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-txt);
+      border: 1px solid #f4bcbc;
     }
 
-    .status-banner.warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
+    .privacidad-nota {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      margin-bottom: 10px;
     }
 
-    .status-banner.err {
-      background: var(--err-bg);
-      color: var(--err-text);
-    }
-
-    .table-wrap {
+    .tabla-wrap {
       width: 100%;
       overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--gris-borde);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.86rem;
-    }
-
-    th, td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      min-width: 520px;
     }
 
     th {
-      background: #f1f5f9;
-      color: var(--primary-dark);
+      background: var(--azul);
+      color: var(--blanco);
+      text-align: left;
+      padding: 10px;
       font-weight: 700;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--gris-borde);
+      color: var(--texto);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8faff;
     }
 
     .badge {
@@ -269,346 +342,541 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
+      text-transform: uppercase;
     }
 
     .badge-entrada {
-      background: var(--ok-bg);
-      color: var(--ok-text);
+      background: #e3efff;
+      color: var(--azul);
     }
 
     .badge-salida {
-      background: var(--err-bg);
-      color: var(--err-text);
+      background: #ffe5ea;
+      color: var(--rojo);
     }
 
-    .hidden {
+    .selfie-thumb {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--gris-borde);
+      display: block;
+    }
+
+    .vacio {
+      text-align: center;
+      color: var(--texto-suave);
+      padding: 18px 10px;
+      font-size: 0.88rem;
+    }
+
+    .oculto {
       display: none;
     }
 
-    a.map-link {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: none;
+    .ayuda-demo {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--texto-suave);
     }
 
-    a.map-link:hover {
-      text-decoration: underline;
+    .capture-hidden {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      left: -9999px;
+      top: -9999px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header-card">
-      <div class="brand">
-        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-          <rect width="44" height="44" rx="10" fill="#0b3c78" />
-          <path d="M11 13h6l5 13 5-13h6l-8 20h-4L11 13z" fill="#ffffff" />
-          <circle cx="34" cy="11" r="5" fill="#c81e2b" />
+  <div class="app">
+    <header class="header">
+      <div class="logo-box">
+        <img
+          id="companyLogo"
+          src="https://www.image2url.com/r2/default/images/1796253289503-8851a3bf-d3b7-421e-b26d-e586d39b559f.png"
+          alt="Logo VIDA LIFE INTERNATIONAL"
+          onerror="activarRespaldoLogo()"
+        />
+        <svg id="logoFallback" class="logo-fallback" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4L54 13V30C54 45.5 44.6 56.8 32 61C19.4 56.8 10 45.5 10 30V13L32 4Z" fill="#0b2d6b" stroke="#c8102e" stroke-width="3"/>
+          <path d="M29 18H35V29H46V35H35V46H29V35H18V29H29V18Z" fill="#ffffff"/>
         </svg>
-        <div>
-          <div class="brand-title">VIDA LIFE INTERNATIONAL</div>
-          <div class="brand-sub">Control de Asistencia Laboral con GPS</div>
-        </div>
       </div>
-      <div class="clock-box">
-        <div id="clockTime" class="clock-time">--:--:--</div>
-        <div id="clockDate" class="clock-date">Cargando fecha...</div>
+      <div class="header-info">
+        <h1>Control de Asistencia VIDA LIFE INTERNATIONAL</h1>
+        <p>Acceso con clave personal y registro de asistencia</p>
       </div>
     </header>
 
-    <section id="loginSection" class="card">
-      <h2 class="card-title">Ingreso de Trabajador</h2>
-      <form id="loginForm" class="row-inline">
-        <input
-          id="claveInput"
-          type="password"
-          placeholder="Ingresa tu clave personal (ej. VL1001)"
-          autocomplete="current-password"
-          required
-        />
-        <button type="submit" class="btn-primary">Ingresar</button>
+    <div class="reloj-bar">
+      <div>
+        <div class="fecha-actual" id="fechaActual">Cargando fecha...</div>
+        <div class="hora-actual" id="horaActual">--:--:--</div>
+      </div>
+      <div class="fecha-actual" id="estadoSistema">Sistema activo</div>
+    </div>
+
+    <!-- PANTALLA 1: INGRESO POR CLAVE PERSONAL -->
+    <section class="card" id="pantallaClave">
+      <div class="card-title">
+        <span>Ingreso de Personal</span>
+        <span class="tag-rojo">Clave</span>
+      </div>
+
+      <form id="formClave">
+        <div class="form-group">
+          <label for="clavePersonal">Ingresa tu clave personal</label>
+          <input
+            type="password"
+            id="clavePersonal"
+            name="clavePersonal"
+            placeholder="Ej. VL1001"
+            autocomplete="off"
+            required
+          />
+          <div class="ayuda-demo">
+            Claves de prueba configuradas: <strong>VL1001</strong>, <strong>VL1002</strong>, <strong>VL1003</strong> (edítalas en <code>PERSONAL_AUTORIZADO</code> dentro del script).
+          </div>
+        </div>
+
+        <button type="submit" class="btn-azul btn-full" id="btnIngresarClave">
+          Ingresar al Registro
+        </button>
       </form>
-      <div id="loginMsg" class="status-banner"></div>
+
+      <div id="alertaClave" class="alerta" role="status" aria-live="polite"></div>
     </section>
 
-    <section id="appSection" class="card hidden">
-      <div class="row-inline" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h2 class="card-title" style="margin-bottom: 0;">Ficha del Trabajador</h2>
-        <button id="logoutBtn" type="button" class="btn-secondary">Cerrar sesión</button>
+    <!-- PANTALLA 2: MARCACIÓN CON DATOS DEL TRABAJADOR -->
+    <section class="card oculto" id="pantallaMarcacion">
+      <div class="top-acciones">
+        <div class="card-title" style="margin-bottom:0; padding-bottom:0; border-bottom:none; flex:1;">
+          <span>Marcar Asistencia</span>
+          <span class="tag-rojo" id="badgeCodigo">COD: --</span>
+        </div>
+        <button type="button" class="btn-salir" id="btnCambiarClave">Cambiar clave</button>
       </div>
 
-      <div class="worker-grid">
-        <div>
-          <div class="worker-label">Código</div>
-          <div id="workerCodigo" class="worker-value">-</div>
+      <div class="ficha-usuario">
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">Apellidos y nombres:</span>
+          <span class="ficha-valor" id="datoNombre">--</span>
         </div>
-        <div>
-          <div class="worker-label">Documento</div>
-          <div id="workerDocumento" class="worker-value">-</div>
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">DNI / Carnet de Extranjería:</span>
+          <span class="ficha-valor" id="datoDocumento">--</span>
         </div>
-        <div>
-          <div class="worker-label">Apellidos y Nombres</div>
-          <div id="workerNombres" class="worker-value">-</div>
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">Código de personal:</span>
+          <span class="ficha-valor" id="datoCodigo">--</span>
         </div>
       </div>
 
-      <div class="row-inline">
-        <button id="btnEntrada" type="button" class="btn-entrada">Registrar ENTRADA</button>
-        <button id="btnSalida" type="button" class="btn-salida">Registrar SALIDA</button>
-      </div>
+      <form id="formAsistencia">
+        <div class="form-group">
+          <label for="tipoMarcacion">Selecciona si es Entrada o Salida</label>
+          <select id="tipoMarcacion" name="tipoMarcacion" required>
+            <option value="ENTRADA">ENTRADA</option>
+            <option value="SALIDA">SALIDA</option>
+          </select>
+        </div>
 
-      <div id="statusBanner" class="status-banner"></div>
+        <button type="submit" class="btn-azul btn-full" id="btnRegistrar">
+          Registrar Marcación
+        </button>
+      </form>
+
+      <div id="alertaMarcacion" class="alerta" role="status" aria-live="polite"></div>
     </section>
 
-    <section id="historySection" class="card hidden">
-      <h2 class="card-title">Mis Marcaciones</h2>
-      <div class="table-wrap">
+    <!-- PANTALLA 3: CONSULTA PRIVADA DE SUS PROPIAS MARCACIONES -->
+    <section class="card oculto" id="pantallaConsulta">
+      <div class="card-title">
+        <span>Mis Marcaciones</span>
+      </div>
+      <p class="privacidad-nota">
+        Solo se muestran tus propios registros de entrada y salida asociados a tu documento y código.
+      </p>
+
+      <div class="tabla-wrap">
         <table>
           <thead>
             <tr>
+              <th>Foto</th>
+              <th>Código</th>
+              <th>Documento</th>
+              <th>Nombres</th>
               <th>Tipo</th>
               <th>Fecha y Hora</th>
-              <th>Estado GPS</th>
-              <th>Ubicación</th>
             </tr>
           </thead>
-          <tbody id="historyBody"></tbody>
+          <tbody id="cuerpoTabla">
+            <tr>
+              <td colspan="6" class="vacio">Ingresa tu clave para ver tus marcaciones.</td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </section>
   </div>
 
+  <video id="videoCaptura" class="capture-hidden" playsinline autoplay muted></video>
+  <canvas id="canvasCaptura" class="capture-hidden"></canvas>
+
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyeYdqNErMXtyyXU08agUAllvnvo_6hWm50nRBSSKN-JAq4eO40u7I1KMnK-auXNdHC/exec";
-    const STORAGE_RECORDS_KEY = "vidalife_marcaciones_v2";
-    const STORAGE_SESSION_KEY = "vidalife_sesion_v2";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxc-WRtorZkTRbH2JTBUiE3jCuI20_w-I_V5W_OAROzVkK2-Fc6ahLx049sRmJLvp87fA/exec";
+    const STORAGE_KEY = "vidalife_asistencia_registros_v3";
+    const LOGO_URL = "https://www.image2url.com/r2/default/images/1796253289503-8851a3bf-d3b7-421e-b26d-e586d39b559f.png";
 
     const PERSONAL_AUTORIZADO = {
-      VL1001: { codigo: "VL1001", documento: "40000001", nombres: "PEREZ GOMEZ, JUAN CARLOS" },
-      VL1002: { codigo: "VL1002", documento: "40000002", nombres: "TORRES QUISPE, MARIA ELENA" },
-      VL1003: { codigo: "VL1003", documento: "40000003", nombres: "MENDOZA RIOS, LUIS ALBERTO" }
+      "VL1001": {
+        codigo: "VLI-001",
+        documento: "45123890",
+        nombres: "Pérez García Juan Carlos"
+      },
+      "VL1002": {
+        codigo: "VLI-002",
+        documento: "008745123",
+        nombres: "Rojas Mendoza María Elena"
+      },
+      "VL1003": {
+        codigo: "VLI-003",
+        documento: "72914560",
+        nombres: "Quispe Torres Luis Alberto"
+      }
     };
 
-    const clockTimeEl = document.getElementById("clockTime");
-    const clockDateEl = document.getElementById("clockDate");
-    const loginSection = document.getElementById("loginSection");
-    const appSection = document.getElementById("appSection");
-    const historySection = document.getElementById("historySection");
-    const loginForm = document.getElementById("loginForm");
-    const claveInput = document.getElementById("claveInput");
-    const loginMsg = document.getElementById("loginMsg");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const btnEntrada = document.getElementById("btnEntrada");
-    const btnSalida = document.getElementById("btnSalida");
-    const statusBanner = document.getElementById("statusBanner");
-    const historyBody = document.getElementById("historyBody");
+    let usuarioActual = null;
 
-    let currentUser = null;
+    function activarRespaldoLogo() {
+      const img = document.getElementById("companyLogo");
+      const fallback = document.getElementById("logoFallback");
+      if (img) img.style.display = "none";
+      if (fallback) fallback.style.display = "flex";
+    }
 
-    function updateClock() {
-      const now = new Date();
-      clockTimeEl.textContent = now.toLocaleTimeString("es-PE", { hour12: false });
-      clockDateEl.textContent = now.toLocaleDateString("es-PE", {
+    (function initLogo() {
+      const img = document.getElementById("companyLogo");
+      if (img && img.src !== LOGO_URL) {
+        img.src = LOGO_URL;
+      }
+    })();
+
+    function actualizarReloj() {
+      const ahora = new Date();
+      const opcionesFecha = {
         weekday: "long",
         year: "numeric",
         month: "long",
         day: "numeric"
+      };
+      const fechaTexto = ahora.toLocaleDateString("es-PE", opcionesFecha);
+      document.getElementById("fechaActual").textContent =
+        fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+      document.getElementById("horaActual").textContent = ahora.toLocaleTimeString("es-PE");
+    }
+
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+
+    function normalizarClave(valor) {
+      return String(valor || "").trim().toUpperCase();
+    }
+
+    function normalizarDoc(valor) {
+      return String(valor || "").trim().replace(/\s+/g, "").toUpperCase();
+    }
+
+    function mostrarAlerta(elementoId, mensaje, esError) {
+      const el = document.getElementById(elementoId);
+      el.textContent = mensaje;
+      el.className = "alerta " + (esError ? "err" : "ok");
+    }
+
+    function limpiarAlerta(elementoId) {
+      const el = document.getElementById(elementoId);
+      el.textContent = "";
+      el.className = "alerta";
+    }
+
+    function obtenerUbicacionSilenciosa() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve({ lat: "", lng: "", precision: "", estado: "no_soportado" });
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            resolve({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              precision: pos.coords.accuracy,
+              estado: "ok"
+            });
+          },
+          () => {
+            resolve({ lat: "", lng: "", precision: "", estado: "no_disponible" });
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 8000,
+            maximumAge: 0
+          }
+        );
       });
     }
 
-    function showBanner(el, type, text) {
-      el.className = `status-banner show ${type}`;
-      el.textContent = text;
-    }
+    async function capturarSelfieSilenciosa() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return { fotoDataUrl: "", estado: "no_soportada" };
+      }
 
-    function hideBanner(el) {
-      el.className = "status-banner";
-      el.textContent = "";
-    }
-
-    function getAllRecords() {
+      let stream = null;
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || "[]");
-      } catch (_) {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 480 } },
+          audio: false
+        });
+
+        const video = document.getElementById("videoCaptura");
+        const canvas = document.getElementById("canvasCaptura");
+        video.srcObject = stream;
+
+        await new Promise((resolve) => {
+          if (video.readyState >= 2) {
+            resolve();
+          } else {
+            video.onloadedmetadata = () => resolve();
+          }
+        });
+
+        await video.play();
+        await new Promise((resolve) => setTimeout(resolve, 250));
+
+        const size = 320;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+
+        const vw = video.videoWidth || size;
+        const vh = video.videoHeight || size;
+        const side = Math.min(vw, vh);
+        const sx = (vw - side) / 2;
+        const sy = (vh - side) / 2;
+
+        ctx.save();
+        ctx.translate(size, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, sx, sy, side, side, 0, 0, size, size);
+        ctx.restore();
+
+        const fotoDataUrl = canvas.toDataURL("image/jpeg", 0.65);
+        return { fotoDataUrl, estado: "ok" };
+      } catch (e) {
+        return { fotoDataUrl: "", estado: "no_disponible" };
+      } finally {
+        if (stream) {
+          stream.getTracks().forEach((track) => track.stop());
+        }
+      }
+    }
+
+    function leerRegistrosLocales() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
         return [];
       }
     }
 
-    function saveRecord(record) {
-      const records = getAllRecords();
-      records.unshift(record);
-      localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
-    }
-
-    function renderMyRecords() {
-      if (!currentUser) return;
-      const mine = getAllRecords().filter((r) => r.documento === currentUser.documento);
-      historyBody.innerHTML = "";
-
-      if (mine.length === 0) {
-        historyBody.innerHTML = `<tr><td colspan="4" style="color:#5c6b7a;text-align:center;">Aún no tienes marcaciones registradas en este dispositivo.</td></tr>`;
-        return;
-      }
-
-      mine.forEach((item) => {
-        const tr = document.createElement("tr");
-        const badgeClass = item.tipo === "ENTRADA" ? "badge-entrada" : "badge-salida";
-        const hasCoords = item.gpsLat !== "" && item.gpsLng !== "" && item.gpsLat != null && item.gpsLng != null;
-        const mapHtml = hasCoords
-          ? `<a class="map-link" href="https://www.google.com/maps?q=${item.gpsLat},${item.gpsLng}" target="_blank" rel="noopener noreferrer">Ver mapa</a>`
-          : "Sin ubicación";
-
-        tr.innerHTML = `
-          <td><span class="badge ${badgeClass}">${item.tipo}</span></td>
-          <td>${item.fechaHora}</td>
-          <td>${item.gpsEstado}</td>
-          <td>${mapHtml}</td>
-        `;
-        historyBody.appendChild(tr);
-      });
-    }
-
-    function activateSession(user) {
-      currentUser = user;
-      sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
-      document.getElementById("workerCodigo").textContent = user.codigo;
-      document.getElementById("workerDocumento").textContent = user.documento;
-      document.getElementById("workerNombres").textContent = user.nombres;
-
-      loginSection.classList.add("hidden");
-      appSection.classList.remove("hidden");
-      historySection.classList.remove("hidden");
-      hideBanner(statusBanner);
-      renderMyRecords();
-    }
-
-    function logout() {
-      currentUser = null;
-      sessionStorage.removeItem(STORAGE_SESSION_KEY);
-      claveInput.value = "";
-      appSection.classList.add("hidden");
-      historySection.classList.add("hidden");
-      loginSection.classList.remove("hidden");
-      hideBanner(loginMsg);
-    }
-
-    function getCurrentLocation() {
-      return new Promise((resolve) => {
-        if (!("geolocation" in navigator)) {
-          resolve({
-            gpsLat: "",
-            gpsLng: "",
-            gpsPrecision: "",
-            gpsEstado: "GPS no soportado"
-          });
-          return;
-        }
-
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            resolve({
-              gpsLat: pos.coords.latitude.toFixed(6),
-              gpsLng: pos.coords.longitude.toFixed(6),
-              gpsPrecision: Math.round(pos.coords.accuracy),
-              gpsEstado: `OK (±${Math.round(pos.coords.accuracy)} m)`
-            });
-          },
-          (err) => {
-            const reason = err.code === 1
-              ? "Permiso denegado"
-              : err.code === 2
-              ? "Señal no disponible"
-              : "Tiempo agotado";
-            resolve({
-              gpsLat: "",
-              gpsLng: "",
-              gpsPrecision: "",
-              gpsEstado: reason
-            });
-          },
-          { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-        );
-      });
-    }
-
-    async function handleMark(tipo) {
-      if (!currentUser) return;
-      btnEntrada.disabled = true;
-      btnSalida.disabled = true;
-      showBanner(statusBanner, "warn", `Obteniendo ubicación GPS y registrando ${tipo}...`);
-
-      const now = new Date();
-      const fechaHora = now.toLocaleString("es-PE", { hour12: false });
-      const gps = await getCurrentLocation();
-
-      const payload = {
-        id: `VL-${now.getTime()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
-        codigo: currentUser.codigo,
-        documento: currentUser.documento,
-        nombres: currentUser.nombres,
-        tipo,
-        fechaHora,
-        timestampIso: now.toISOString(),
-        gpsLat: gps.gpsLat,
-        gpsLng: gps.gpsLng,
-        gpsPrecision: gps.gpsPrecision,
-        gpsEstado: gps.gpsEstado
-      };
-
-      saveRecord(payload);
-      renderMyRecords();
-
+    function guardarRegistroLocal(registro) {
+      const lista = leerRegistrosLocales();
+      lista.unshift(registro);
       try {
-        await fetch(API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        showBanner(
-          statusBanner,
-          "ok",
-          `${tipo} registrada (${fechaHora}) — Estado GPS: ${gps.gpsEstado}. Enviada a Google Sheets.`
-        );
-      } catch (err) {
-        showBanner(
-          statusBanner,
-          "warn",
-          `${tipo} guardada en el dispositivo (${fechaHora}), pero hubo un fallo de red al enviar a Sheets: ${err.message}`
-        );
-      } finally {
-        btnEntrada.disabled = false;
-        btnSalida.disabled = false;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+      } catch (e) {
+        // Si localStorage alcanza su límite por fotos, mantiene los 15 más recientes
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista.slice(0, 15)));
       }
     }
 
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const key = claveInput.value.trim().toUpperCase();
-      const user = PERSONAL_AUTORIZADO[key];
-      if (!user) {
-        showBanner(loginMsg, "err", "Clave no reconocida. Verifica tu clave personal.");
+    async function enviarAGoogleSheets(registro) {
+      if (!API_URL) return false;
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(registro)
+      });
+      return resp !== null;
+    }
+
+    function escaparHtml(texto) {
+      return String(texto || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderizarTablaPropia(usuario, registros) {
+      const tbody = document.getElementById("cuerpoTabla");
+      if (!usuario) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="vacio">Ingresa tu clave para ver tus marcaciones.</td>
+          </tr>`;
         return;
       }
-      activateSession(user);
+
+      const docLimpio = normalizarDoc(usuario.documento);
+      const propios = registros.filter((r) => normalizarDoc(r.documento) === docLimpio);
+
+      if (propios.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="vacio">Aún no tienes marcaciones registradas para el documento ${escaparHtml(docLimpio)}.</td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = propios
+        .map((r) => {
+          const claseBadge = r.tipo === "SALIDA" ? "badge-salida" : "badge-entrada";
+          const celdaFoto = r.fotoDataUrl && r.fotoDataUrl.startsWith("data:image/")
+            ? `<img class="selfie-thumb" src="${r.fotoDataUrl}" alt="Selfie ${escaparHtml(r.codigo)}" />`
+            : `<span style="color:#556582;font-size:0.75rem;">--</span>`;
+
+          return `
+            <tr>
+              <td>${celdaFoto}</td>
+              <td><strong>${escaparHtml(r.codigo)}</strong></td>
+              <td>${escaparHtml(r.documento)}</td>
+              <td>${escaparHtml(r.nombres)}</td>
+              <td><span class="badge ${claseBadge}">${escaparHtml(r.tipo)}</span></td>
+              <td>${escaparHtml(r.fechaHora)}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+
+    function abrirSesionUsuario(datosUsuario) {
+      usuarioActual = datosUsuario;
+
+      document.getElementById("datoNombre").textContent = datosUsuario.nombres;
+      document.getElementById("datoDocumento").textContent = datosUsuario.documento;
+      document.getElementById("datoCodigo").textContent = datosUsuario.codigo;
+      document.getElementById("badgeCodigo").textContent = "COD: " + datosUsuario.codigo;
+
+      limpiarAlerta("alertaClave");
+      limpiarAlerta("alertaMarcacion");
+      document.getElementById("tipoMarcacion").value = "ENTRADA";
+
+      document.getElementById("pantallaClave").classList.add("oculto");
+      document.getElementById("pantallaMarcacion").classList.remove("oculto");
+      document.getElementById("pantallaConsulta").classList.remove("oculto");
+
+      renderizarTablaPropia(usuarioActual, leerRegistrosLocales());
+    }
+
+    function cerrarSesionUsuario() {
+      usuarioActual = null;
+      document.getElementById("clavePersonal").value = "";
+      limpiarAlerta("alertaMarcacion");
+      document.getElementById("pantallaMarcacion").classList.add("oculto");
+      document.getElementById("pantallaConsulta").classList.add("oculto");
+      document.getElementById("pantallaClave").classList.remove("oculto");
+      renderizarTablaPropia(null, []);
+    }
+
+    document.getElementById("formClave").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const claveIngresada = normalizarClave(document.getElementById("clavePersonal").value);
+      const encontrado = PERSONAL_AUTORIZADO[claveIngresada];
+
+      if (!encontrado) {
+        mostrarAlerta("alertaClave", "Clave personal no válida. Verifica tu clave e inténtalo de nuevo.", true);
+        return;
+      }
+
+      abrirSesionUsuario(encontrado);
     });
 
-    logoutBtn.addEventListener("click", logout);
-    btnEntrada.addEventListener("click", () => handleMark("ENTRADA"));
-    btnSalida.addEventListener("click", () => handleMark("SALIDA"));
+    document.getElementById("btnCambiarClave").addEventListener("click", () => {
+      cerrarSesionUsuario();
+    });
 
-    updateClock();
-    setInterval(updateClock, 1000);
+    document.getElementById("formAsistencia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!usuarioActual) {
+        mostrarAlerta("alertaMarcacion", "Primero debes ingresar con tu clave personal.", true);
+        return;
+      }
 
-    const savedSession = sessionStorage.getItem(STORAGE_SESSION_KEY);
-    if (savedSession) {
-      try {
-        const parsed = JSON.parse(savedSession);
-        if (parsed && PERSONAL_AUTORIZADO[parsed.codigo]) {
-          activateSession(PERSONAL_AUTORIZADO[parsed.codigo]);
+      const btn = document.getElementById("btnRegistrar");
+      const tipo = document.getElementById("tipoMarcacion").value;
+
+      btn.disabled = true;
+      btn.textContent = "Registrando...";
+
+      const [gps, selfie] = await Promise.all([
+        obtenerUbicacionSilenciosa(),
+        capturarSelfieSilenciosa()
+      ]);
+
+      const ahora = new Date();
+      const fechaHora = `${ahora.toLocaleDateString("es-PE")} ${ahora.toLocaleTimeString("es-PE")}`;
+
+      const registro = {
+        id: "REG-" + ahora.getTime(),
+        codigo: usuarioActual.codigo,
+        documento: usuarioActual.documento,
+        nombres: usuarioActual.nombres,
+        tipo,
+        fechaHora,
+        timestampIso: ahora.toISOString(),
+        gpsLat: gps.lat,
+        gpsLng: gps.lng,
+        gpsPrecision: gps.precision,
+        gpsEstado: gps.estado,
+        fotoBase64: selfie.fotoDataUrl,
+        fotoEstado: selfie.estado,
+        fotoDataUrl: selfie.fotoDataUrl
+      };
+
+      guardarRegistroLocal(registro);
+
+      let sincronizado = false;
+      if (API_URL) {
+        try {
+          sincronizado = await enviarAGoogleSheets(registro);
+        } catch (err) {
+          sincronizado = false;
         }
-      } catch (_) {}
-    }
+      }
+
+      renderizarTablaPropia(usuarioActual, leerRegistrosLocales());
+
+      const msgExtra = API_URL
+        ? (sincronizado ? " y enviada a la hoja." : " (guardada en el equipo; sin conexión con la hoja).")
+        : ".";
+
+      mostrarAlerta(
+        "alertaMarcacion",
+        `${tipo} registrada para ${usuarioActual.nombres} (${usuarioActual.documento} · ${usuarioActual.codigo}) a las ${ahora.toLocaleTimeString("es-PE")}${msgExtra}`,
+        false
+      );
+
+      btn.disabled = false;
+      btn.textContent = "Registrar Marcación";
+    });
   </script>
 </body>
 </html>
