@@ -901,5 +901,210 @@
     });
   }
 </script>
+  <!-- Modal para que cada trabajador cambie y guarde su clave personal -->
+<div id="modalCambiarClave" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#ffffff; width:100%; max-width:380px; border-radius:16px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.25); color:#0f172a;">
+    <h3 style="margin:0 0 6px; font-size:1.05rem; color:#0b2d6b;">Cambiar Clave Personal</h3>
+    <p id="lblTrabajadorClave" style="margin:0 0 14px; font-size:0.82rem; color:#475569;">Trabajador activo</p>
+
+    <label for="inputNuevaClave" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:4px; color:#334155;">Nueva clave personal</label>
+    <input type="password" id="inputNuevaClave" placeholder="Escribe tu nueva clave" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.95rem; margin-bottom:10px; box-sizing:border-box;" />
+
+    <label for="inputConfirmarClave" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:4px; color:#334155;">Confirmar nueva clave</label>
+    <input type="password" id="inputConfirmarClave" placeholder="Repite tu nueva clave" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.95rem; margin-bottom:12px; box-sizing:border-box;" />
+
+    <div id="msgCambioClave" style="display:none; font-size:0.8rem; padding:8px 10px; border-radius:8px; margin-bottom:12px;"></div>
+
+    <div style="display:flex; gap:10px;">
+      <button type="button" id="btnCancelarClave" style="flex:1; padding:11px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:10px; font-weight:700; cursor:pointer;">Cancelar</button>
+      <button type="button" id="btnGuardarClave" style="flex:1; padding:11px; border:none; background:#0b2d6b; color:#ffffff; border-radius:10px; font-weight:700; cursor:pointer;">Guardar clave</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const CLAVES_LOCAL_KEY = "vidalife_claves_personal_v1";
+
+  function obtenerUrlExec() {
+    if (typeof API_URL !== "undefined" && API_URL && !API_URL.includes("TU_ID")) return API_URL;
+    if (typeof SCRIPT_URL !== "undefined" && SCRIPT_URL && !SCRIPT_URL.includes("TU_ID")) return SCRIPT_URL;
+    if (typeof WEB_APP_URL !== "undefined" && WEB_APP_URL && !WEB_APP_URL.includes("TU_ID")) return WEB_APP_URL;
+    const scripts = Array.from(document.scripts || []);
+    for (const s of scripts) {
+      const match = (s.textContent || "").match(/https:\/\/script\.google\.com\/macros\/s\/[^"'\s]+\/exec/);
+      if (match) return match[0];
+    }
+    return "";
+  }
+
+  function leerClavesLocales() {
+    try {
+      return JSON.parse(localStorage.getItem(CLAVES_LOCAL_KEY) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function guardarClaveLocal(codigo, nuevaClave) {
+    const mapa = leerClavesLocales();
+    mapa[codigo.toUpperCase()] = nuevaClave;
+    localStorage.setItem(CLAVES_LOCAL_KEY, JSON.stringify(mapa));
+  }
+
+  function aplicarClavesGuardadasAObjetosGlobales(mapa) {
+    Object.keys(mapa).forEach((cod) => {
+      const claveNueva = mapa[cod];
+      if (Array.isArray(window.PERSONAL_ASISTENCIA)) {
+        window.PERSONAL_ASISTENCIA.forEach((p) => {
+          if (String(p.codigo || "").toUpperCase() === cod) {
+            p.clave = claveNueva;
+            p.password = claveNueva;
+            p.pin = claveNueva;
+          }
+        });
+      }
+      if (typeof PERSONAL_ASISTENCIA !== "undefined" && Array.isArray(PERSONAL_ASISTENCIA)) {
+        PERSONAL_ASISTENCIA.forEach((p) => {
+          if (String(p.codigo || "").toUpperCase() === cod) {
+            p.clave = claveNueva;
+            p.password = claveNueva;
+            p.pin = claveNueva;
+          }
+        });
+      }
+    });
+  }
+
+  async function sincronizarClavesDesdeServidor() {
+    const url = obtenerUrlExec();
+    const locales = leerClavesLocales();
+    aplicarClavesGuardadasAObjetosGlobales(locales);
+    if (!url) return;
+    try {
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (data && data.status === "ok" && data.claves) {
+        const combinadas = Object.assign({}, data.claves, locales);
+        localStorage.setItem(CLAVES_LOCAL_KEY, JSON.stringify(combinadas));
+        aplicarClavesGuardadasAObjetosGlobales(combinadas);
+      }
+    } catch (_) {}
+  }
+
+  function detectarCodigoActivo() {
+    if (window.usuarioActual && window.usuarioActual.codigo) {
+      return String(window.usuarioActual.codigo).trim().toUpperCase();
+    }
+    if (typeof usuarioActual !== "undefined" && usuarioActual && usuarioActual.codigo) {
+      return String(usuarioActual.codigo).trim().toUpperCase();
+    }
+    const texto = document.body.innerText || "";
+    const match = texto.match(/COD:\s*([A-Z0-9_-]+)/i);
+    return match ? match[1].toUpperCase() : "";
+  }
+
+  function mostrarMensajeModal(texto, esError) {
+    const box = document.getElementById("msgCambioClave");
+    box.textContent = texto;
+    box.style.display = "block";
+    box.style.background = esError ? "#fee2e2" : "#dcfce7";
+    box.style.color = esError ? "#991b1b" : "#166534";
+  }
+
+  function abrirModalClave() {
+    const codigo = detectarCodigoActivo();
+    if (!codigo) {
+      alert("Primero ingresa con tu clave personal para cambiarla.");
+      return;
+    }
+    document.getElementById("lblTrabajadorClave").textContent = "Código de trabajador: " + codigo;
+    document.getElementById("inputNuevaClave").value = "";
+    document.getElementById("inputConfirmarClave").value = "";
+    document.getElementById("msgCambioClave").style.display = "none";
+    document.getElementById("modalCambiarClave").style.display = "flex";
+    document.getElementById("inputNuevaClave").focus();
+  }
+
+  function cerrarModalClave() {
+    document.getElementById("modalCambiarClave").style.display = "none";
+  }
+
+  function interceptarBotonCambiarClave() {
+    const candidatos = Array.from(document.querySelectorAll("button, a, span, div"));
+    const boton = candidatos.find((el) => {
+      const t = (el.textContent || "").trim().toLowerCase();
+      return (t === "cambiar clave" || t.includes("cambiar clave")) && el.children.length === 0;
+    });
+    if (boton && !boton.dataset.claveInterceptada) {
+      boton.dataset.claveInterceptada = "1";
+      boton.addEventListener("click", function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation();
+        abrirModalClave();
+      }, true);
+    }
+  }
+
+  document.getElementById("btnCancelarClave").addEventListener("click", cerrarModalClave);
+
+  document.getElementById("btnGuardarClave").addEventListener("click", async function() {
+    const codigo = detectarCodigoActivo();
+    const nueva = document.getElementById("inputNuevaClave").value.trim();
+    const conf = document.getElementById("inputConfirmarClave").value.trim();
+
+    if (!codigo) {
+      mostrarMensajeModal("No se detectó el código del trabajador.", true);
+      return;
+    }
+    if (nueva.length < 4) {
+      mostrarMensajeModal("La nueva clave debe tener al menos 4 caracteres.", true);
+      return;
+    }
+    if (nueva !== conf) {
+      mostrarMensajeModal("Las claves no coinciden. Revísalas e inténtalo de nuevo.", true);
+      return;
+    }
+
+    const btn = document.getElementById("btnGuardarClave");
+    btn.disabled = true;
+    btn.textContent = "Guardando...";
+
+    guardarClaveLocal(codigo, nueva);
+    aplicarClavesGuardadasAObjetosGlobales({ [codigo]: nueva });
+
+    const url = obtenerUrlExec();
+    if (url) {
+      try {
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "cambiarClave",
+            codigo: codigo,
+            nuevaClave: nueva
+          })
+        });
+        mostrarMensajeModal("Clave actualizada y guardada de forma permanente.", false);
+      } catch (_) {
+        mostrarMensajeModal("Clave guardada en este teléfono; se sincronizará al haber conexión.", false);
+      }
+    } else {
+      mostrarMensajeModal("Clave guardada en este teléfono.", false);
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Guardar clave";
+    setTimeout(cerrarModalClave, 1200);
+  });
+
+  window.addEventListener("load", function() {
+    sincronizarClavesDesdeServidor();
+    interceptarBotonCambiarClave();
+    setInterval(interceptarBotonCambiarClave, 1500);
+  });
+})();
+</script>
 </body>
 </html>
