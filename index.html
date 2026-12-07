@@ -640,6 +640,32 @@
 
     reconstruirMapaAcceso(leerClavesLocales());
 
+    function resolverUsuarioPorClave(claveIngresada) {
+      const claveNorm = normalizarClave(claveIngresada);
+      if (!claveNorm) return null;
+
+      const locales = leerClavesLocales();
+      reconstruirMapaAcceso(locales);
+
+      if (PERSONAL_AUTORIZADO[claveNorm]) {
+        return PERSONAL_AUTORIZADO[claveNorm];
+      }
+
+      const codigos = Object.keys(locales);
+      for (let i = 0; i < codigos.length; i++) {
+        const cod = normalizarCodigo(codigos[i]);
+        if (normalizarClave(locales[cod]) === claveNorm) {
+          const baseEntry = Object.values(PERSONAL_BASE).find(
+            (p) => normalizarCodigo(p.codigo) === cod
+          );
+          if (baseEntry) {
+            return Object.assign({}, baseEntry, { claveActual: claveNorm });
+          }
+        }
+      }
+      return null;
+    }
+
     async function sincronizarClavesDesdeServidor() {
       const locales = leerClavesLocales();
       reconstruirMapaAcceso(locales);
@@ -904,12 +930,17 @@
     document.getElementById("formClave").addEventListener("submit", async (e) => {
       e.preventDefault();
       const claveIngresada = normalizarClave(document.getElementById("clavePersonal").value);
-      reconstruirMapaAcceso(leerClavesLocales());
 
-      let encontrado = PERSONAL_AUTORIZADO[claveIngresada];
-      if (!encontrado) {
-        await sincronizarClavesDesdeServidor();
-        encontrado = PERSONAL_AUTORIZADO[claveIngresada];
+      let encontrado = resolverUsuarioPorClave(claveIngresada);
+
+      if (!encontrado && API_URL) {
+        try {
+          await Promise.race([
+            sincronizarClavesDesdeServidor(),
+            new Promise((resolve) => setTimeout(resolve, 3500))
+          ]);
+          encontrado = resolverUsuarioPorClave(claveIngresada);
+        } catch (_) {}
       }
 
       if (!encontrado) {
@@ -918,6 +949,7 @@
       }
 
       abrirSesionUsuario(encontrado);
+      sincronizarClavesDesdeServidor();
     });
 
     function mostrarMensajeModal(texto, esError) {
