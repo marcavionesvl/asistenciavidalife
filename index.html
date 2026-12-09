@@ -1,819 +1,1119 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0B2D6B" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Control de Asistencia VIDA LIFE INTERNATIONAL</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b2d6b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Control de Asistencia - VIDA LIFE INTERNATIONAL</title>
+  <link rel="apple-touch-icon" href="./logo-vidalife.jpg" />
   <style>
     :root {
-      --azul-oscuro: #0B2D6B;
-      --azul-medio: #1849A3;
-      --azul-claro: #EBF2FF;
-      --verde: #15803D;
-      --verde-bg: #DCFCE7;
-      --rojo: #B91C1C;
-      --rojo-bg: #FEE2E2;
-      --gris-fondo: #F3F6FA;
-      --gris-borde: #D6DFEC;
-      --texto: #1E293B;
-      --texto-suave: #64748B;
+      --rojo: #c8102e;
+      --rojo-oscuro: #990a22;
+      --azul: #0b2d6b;
+      --azul-claro: #1849a3;
+      --blanco: #ffffff;
+      --gris-fondo: #f3f6fb;
+      --gris-borde: #d6dfed;
+      --texto: #162238;
+      --texto-suave: #556582;
+      --exito-bg: #e7f6ed;
+      --exito-txt: #146c38;
+      --error-bg: #fdeaea;
+      --error-txt: #a61b1b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
     body {
       background: var(--gris-fondo);
       color: var(--texto);
       min-height: 100vh;
-      padding-bottom: 32px;
+      padding: 14px;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
     }
 
     .header {
-      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
-      color: #FFFFFF;
-      padding: 20px 16px 24px;
-      text-align: center;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      box-shadow: 0 4px 14px rgba(11, 45, 107, 0.22);
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 65%, var(--rojo) 100%);
+      color: var(--blanco);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px rgba(11, 45, 107, 0.18);
+      border-bottom: 4px solid var(--rojo);
+      margin-bottom: 14px;
     }
 
-    .header h1 {
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
+    .logo-box {
+      width: 110px;
+      height: 110px;
+      min-width: 110px;
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.25);
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-info h1 {
+      font-size: 1.08rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+      text-transform: uppercase;
     }
 
-    .header p {
+    .header-info p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .reloj-bar {
+      background: var(--blanco);
+      border: 1px solid var(--gris-borde);
+      border-left: 5px solid var(--rojo);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hora-actual {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--azul);
+    }
+
+    .fecha-actual {
       font-size: 0.85rem;
-      opacity: 0.9;
-    }
-
-    .reloj-vivo {
-      margin-top: 10px;
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .container {
-      max-width: 520px;
-      margin: 16px auto 0;
-      padding: 0 14px;
+      color: var(--texto-suave);
+      font-weight: 600;
     }
 
     .card {
-      background: #FFFFFF;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      background: var(--blanco);
       border: 1px solid var(--gris-borde);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .card-title {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--azul-oscuro);
+      color: var(--azul);
       margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gris-fondo);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
+    }
+
+    .card-title span.tag-rojo {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
       color: var(--texto);
+      margin-bottom: 5px;
     }
 
+    input[type="text"],
     input[type="password"],
-    input[type="text"] {
+    select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 12px;
       border: 1.5px solid var(--gris-borde);
-      border-radius: 12px;
-      font-size: 1rem;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      color: var(--texto);
+      background: #fafcff;
       outline: none;
       transition: border-color 0.2s;
-      background: #FFFFFF;
     }
 
-    input:focus {
-      border-color: var(--azul-medio);
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: var(--azul-claro);
+      background: var(--blanco);
     }
 
-    .btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
+    .ficha-usuario {
+      background: #f4f7fc;
+      border: 1px solid var(--gris-borde);
       border-radius: 12px;
-      font-size: 1rem;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ficha-fila {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #dce5f2;
+      font-size: 0.88rem;
+    }
+
+    .ficha-fila:last-child {
+      border-bottom: none;
+    }
+
+    .ficha-etiqueta {
+      color: var(--texto-suave);
+      font-weight: 600;
+    }
+
+    .ficha-valor {
+      color: var(--azul);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.08s, opacity 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    button:active {
+      transform: scale(0.99);
     }
 
-    .btn:disabled {
-      opacity: 0.55;
+    button:disabled {
+      opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--azul-oscuro);
-      color: #FFFFFF;
-      margin-top: 12px;
+    .btn-azul {
+      background: var(--azul);
+      color: var(--blanco);
     }
 
-    .btn-entrada {
-      background: var(--verde);
-      color: #FFFFFF;
-    }
-
-    .btn-salida {
-      background: var(--rojo);
-      color: #FFFFFF;
-    }
-
-    .btn-secundario {
+    .btn-azul:hover {
       background: var(--azul-claro);
-      color: var(--azul-oscuro);
-      margin-top: 8px;
-      font-size: 0.9rem;
-      padding: 10px 14px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .top-acciones {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .btn-salir {
-      background: #F1F5F9;
-      color: #334155;
-      border: 1px solid #CBD5E1;
-      padding: 6px 12px;
-      border-radius: 10px;
+      background: #eef2f8;
+      color: var(--azul);
+      padding: 7px 11px;
       font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .grid-botones {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+      border: 1px solid var(--gris-borde);
     }
 
     .alerta {
+      margin-top: 12px;
       padding: 11px 13px;
-      border-radius: 11px;
-      font-size: 0.86rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
       font-weight: 600;
-      margin-top: 10px;
       display: none;
       line-height: 1.35;
     }
 
     .alerta.ok {
       display: block;
-      background: var(--verde-bg);
-      color: var(--verde);
-      border: 1px solid #86EFAC;
+      background: var(--exito-bg);
+      color: var(--exito-txt);
+      border: 1px solid #b6e3c6;
     }
 
-    .alerta.error {
+    .alerta.err {
       display: block;
-      background: var(--rojo-bg);
-      color: var(--rojo);
-      border: 1px solid #FCA5A5;
+      background: var(--error-bg);
+      color: var(--error-txt);
+      border: 1px solid #f4bcbc;
     }
 
-    .perfil-box {
-      background: var(--azul-claro);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      border: 1px solid #C7DAFF;
-    }
-
-    .perfil-box strong {
-      display: block;
-      color: var(--azul-oscuro);
-      font-size: 0.98rem;
-    }
-
-    .perfil-box span {
-      font-size: 0.82rem;
-      color: #334155;
-    }
-
-    .camara-box {
-      background: #0F172A;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    video,
-    #previewSelfie {
-      width: 100%;
-      max-height: 250px;
-      object-fit: cover;
-      display: block;
-    }
-
-    #previewSelfie {
-      display: none;
-    }
-
-    .estado-gps {
-      font-size: 0.8rem;
+    .privacidad-nota {
+      font-size: 0.78rem;
       color: var(--texto-suave);
-      margin-top: 8px;
-      background: #F8FAFC;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--gris-borde);
+      margin-bottom: 10px;
     }
 
     .tabla-wrap {
+      width: 100%;
       overflow-x: auto;
-      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--gris-borde);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-
-    th,
-    td {
-      text-align: left;
-      padding: 9px 8px;
-      border-bottom: 1px solid #E2E8F0;
+      font-size: 0.86rem;
+      min-width: 520px;
     }
 
     th {
-      background: #F8FAFC;
-      color: var(--azul-oscuro);
+      background: var(--azul);
+      color: var(--blanco);
+      text-align: left;
+      padding: 10px;
       font-weight: 700;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--gris-borde);
+      color: var(--texto);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8faff;
     }
 
     .badge {
+      display: inline-block;
       padding: 3px 8px;
       border-radius: 999px;
+      font-size: 0.75rem;
       font-weight: 700;
-      font-size: 0.74rem;
-      display: inline-block;
+      text-transform: uppercase;
     }
 
     .badge-entrada {
-      background: var(--verde-bg);
-      color: var(--verde);
+      background: #e3efff;
+      color: var(--azul);
     }
 
     .badge-salida {
-      background: var(--rojo-bg);
+      background: #ffe5ea;
       color: var(--rojo);
     }
 
-    .hidden {
-      display: none !important;
+    .selfie-thumb {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--gris-borde);
+      display: block;
     }
 
-    .modal-clave {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--gris-borde);
+    .vacio {
+      text-align: center;
+      color: var(--texto-suave);
+      padding: 18px 10px;
+      font-size: 0.88rem;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .ayuda-demo {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    .capture-hidden {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      left: -9999px;
+      top: -9999px;
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>VIDA LIFE INTERNATIONAL</h1>
-    <p>Control de Asistencia de Personal</p>
-    <div class="reloj-vivo" id="relojVivo">--/--/---- --:--:--</div>
-  </div>
+  <div class="app">
+    <header class="header">
+      <div class="logo-box">
+        <img
+          id="companyLogo"
+          src="https://www.image2url.com/r2/default/images/1796253289503-8851a3bf-d3b7-421e-b26d-e586d39b559f.png"
+          alt="Logo VIDA LIFE INTERNATIONAL"
+          onerror="activarRespaldoLogo()"
+        />
+        <svg id="logoFallback" class="logo-fallback" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4L54 13V30C54 45.5 44.6 56.8 32 61C19.4 56.8 10 45.5 10 30V13L32 4Z" fill="#0b2d6b" stroke="#c8102e" stroke-width="3"/>
+          <path d="M29 18H35V29H46V35H35V46H29V35H18V29H29V18Z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="header-info">
+        <h1>Control de Asistencia VIDA LIFE INTERNATIONAL</h1>
+        <p>Acceso con clave personal y registro de asistencia</p>
+      </div>
+    </header>
 
-  <div class="container">
-    <!-- PANTALLA DE ACCESO -->
-    <div class="card" id="cardLogin">
-      <div class="card-title"><span>Ingreso de Personal</span></div>
-      <label for="inputClave">Ingresa tu clave de acceso</label>
-      <input
-        type="password"
-        id="inputClave"
-        placeholder="Clave personal (ej. 4 primeros dígitos)"
-        autocomplete="current-password"
-      />
-      <button type="button" class="btn btn-primary" id="btnIngresar">Ingresar</button>
-      <div class="alerta" id="alertaLogin"></div>
+    <div class="reloj-bar">
+      <div>
+        <div class="fecha-actual" id="fechaActual">Cargando fecha...</div>
+        <div class="hora-actual" id="horaActual">--:--:--</div>
+      </div>
+      <div class="fecha-actual" id="estadoSistema">Sistema activo</div>
     </div>
 
-    <!-- PANTALLA PRINCIPAL DE MARCACIÓN -->
-    <div id="panelAsistencia" class="hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>Registro de Asistencia</span>
-          <button type="button" class="btn-salir" id="btnCerrarSesion">Salir</button>
+    <!-- PANTALLA 1: INGRESO POR CLAVE PERSONAL -->
+    <section class="card" id="pantallaClave">
+      <div class="card-title">
+        <span>Ingreso de Personal</span>
+        <span class="tag-rojo">Clave</span>
+      </div>
+
+      <form id="formClave">
+        <div class="form-group">
+          <label for="clavePersonal">Ingresa tu clave personal</label>
+          <input
+            type="password"
+            id="clavePersonal"
+            name="clavePersonal"
+            placeholder="Ej. VL1001"
+            autocomplete="off"
+            required
+          />
+          <div class="ayuda-demo">Ingresa la clave asignada por administración.</div>
         </div>
 
-        <div class="perfil-box">
-          <strong id="lblNombre">-</strong>
-          <span id="lblDetalle">Código: - | Doc: -</span>
-        </div>
-
-        <label>Selfie de verificación (opcional si no hay cámara)</label>
-        <div class="camara-box">
-          <video id="videoCamara" autoplay playsinline muted></video>
-          <img id="previewSelfie" alt="Selfie capturada" />
-        </div>
-        <button type="button" class="btn btn-secundario" id="btnCapturarSelfie">
-          Capturar / Actualizar Selfie
+        <button type="submit" class="btn-azul btn-full" id="btnIngresarClave">
+          Ingresar al Registro
         </button>
+      </form>
 
-        <div class="estado-gps" id="estadoGps">Obteniendo ubicación GPS...</div>
+      <div id="alertaClave" class="alerta" role="status" aria-live="polite"></div>
+    </section>
 
-        <div class="grid-botones">
-          <button type="button" class="btn btn-entrada" id="btnEntrada">MARCAR ENTRADA</button>
-          <button type="button" class="btn btn-salida" id="btnSalida">MARCAR SALIDA</button>
+    <!-- PANTALLA 2: MARCACIÓN CON DATOS DEL TRABAJADOR -->
+    <section class="card oculto" id="pantallaMarcacion">
+      <div class="top-acciones">
+        <div class="card-title" style="margin-bottom:0; padding-bottom:0; border-bottom:none; flex:1;">
+          <span>Marcar Asistencia</span>
+          <span class="tag-rojo" id="badgeCodigo">COD: --</span>
         </div>
+        <button type="button" class="btn-salir" id="btnCambiarClave">Cambiar clave</button>
+        <button type="button" class="btn-salir" id="btnCerrarSesion">Salir</button>
+      </div>
 
-        <div class="alerta" id="alertaMarcacion"></div>
-
-        <!-- CAMBIO DE CLAVE -->
-        <div class="modal-clave">
-          <button type="button" class="btn btn-secundario" id="btnToggleClave">
-            Cambiar mi clave personal
-          </button>
-          <div id="boxCambioClave" class="hidden" style="margin-top: 10px;">
-            <label for="inputNuevaClave">Nueva clave (mínimo 4 caracteres)</label>
-            <input type="text" id="inputNuevaClave" placeholder="Escribe tu nueva clave" />
-            <button type="button" class="btn btn-primary" id="btnGuardarClave">
-              Guardar nueva clave
-            </button>
-            <div class="alerta" id="alertaClave"></div>
-          </div>
+      <div class="ficha-usuario">
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">Apellidos y nombres:</span>
+          <span class="ficha-valor" id="datoNombre">--</span>
+        </div>
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">DNI / Carnet de Extranjería:</span>
+          <span class="ficha-valor" id="datoDocumento">--</span>
+        </div>
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">Código de personal:</span>
+          <span class="ficha-valor" id="datoCodigo">--</span>
         </div>
       </div>
 
-      <!-- HISTORIAL LOCAL DEL TRABAJADOR -->
-      <div class="card">
-        <div class="card-title">
-          <span>Mis Marcaciones</span>
-          <button type="button" class="btn-salir" id="btnLimpiarHistorial">Limpiar vista</button>
+      <form id="formAsistencia">
+        <div class="form-group">
+          <label for="tipoMarcacion">Selecciona si es Entrada o Salida</label>
+          <select id="tipoMarcacion" name="tipoMarcacion" required>
+            <option value="ENTRADA">ENTRADA</option>
+            <option value="SALIDA">SALIDA</option>
+          </select>
         </div>
-        <div class="tabla-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tipo</th>
-                <th>Fecha y Hora</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyMisMarcaciones">
-              <tr>
-                <td colspan="3" style="text-align:center; color:#64748B;">
-                  Aún no tienes marcaciones registradas en este equipo.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+
+        <button type="submit" class="btn-azul btn-full" id="btnRegistrar">
+          Registrar Marcación
+        </button>
+      </form>
+
+      <div id="alertaMarcacion" class="alerta" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- PANTALLA 3: CONSULTA PRIVADA DE SUS PROPIAS MARCACIONES -->
+    <section class="card oculto" id="pantallaConsulta">
+      <div class="card-title">
+        <span>Mis Marcaciones</span>
+      </div>
+      <p class="privacidad-nota">
+        Solo se muestran tus propios registros de entrada y salida asociados a tu documento y código.
+      </p>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Código</th>
+              <th>Documento</th>
+              <th>Nombres</th>
+              <th>Tipo</th>
+              <th>Fecha y Hora</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla">
+            <tr>
+              <td colspan="6" class="vacio">Ingresa tu clave para ver tus marcaciones.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal para que cada trabajador cambie y guarde su clave personal -->
+  <div id="modalCambiarClave" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#ffffff; width:100%; max-width:380px; border-radius:16px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.25); color:#0f172a;">
+      <h3 style="margin:0 0 6px; font-size:1.05rem; color:#0b2d6b;">Cambiar Clave Personal</h3>
+      <p id="lblTrabajadorClave" style="margin:0 0 14px; font-size:0.82rem; color:#475569;">Trabajador activo</p>
+
+      <label for="inputNuevaClave" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:4px; color:#334155;">Nueva clave personal</label>
+      <input type="password" id="inputNuevaClave" placeholder="Escribe tu nueva clave" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.95rem; margin-bottom:10px; box-sizing:border-box;" />
+
+      <label for="inputConfirmarClave" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:4px; color:#334155;">Confirmar nueva clave</label>
+      <input type="password" id="inputConfirmarClave" placeholder="Repite tu nueva clave" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.95rem; margin-bottom:12px; box-sizing:border-box;" />
+
+      <div id="msgCambioClave" style="display:none; font-size:0.8rem; padding:8px 10px; border-radius:8px; margin-bottom:12px;"></div>
+
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="btnCancelarClave" style="flex:1; padding:11px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:10px; font-weight:700; cursor:pointer;">Cancelar</button>
+        <button type="button" id="btnGuardarClave" style="flex:1; padding:11px; border:none; background:#0b2d6b; color:#ffffff; border-radius:10px; font-weight:700; cursor:pointer;">Guardar clave</button>
       </div>
     </div>
   </div>
 
-  <canvas id="canvasSelfie" class="hidden"></canvas>
+  <video id="videoCaptura" class="capture-hidden" playsinline autoplay muted></video>
+  <canvas id="canvasCaptura" class="capture-hidden"></canvas>
 
   <script>
-    const GOOGLE_SCRIPT_URL =
-      "https://script.google.com/macros/s/AKfycbytvmgenhbByjpKT7HQn5y4KDDexL8I2t7kCTUioWFV0HBUE4BnQNCFtzdAajypD4es/exec";
-
+    const API_URL = "https://script.google.com/macros/s/AKfycbytvmgenhbByjpKT7HQn5y4KDDexL8I2t7kCTUioWFV0HBUE4BnQNCFtzdAajypD4es/exec";
     const STORAGE_KEY = "vidalife_asistencia_registros_v3";
-    const CLAVES_STORAGE_KEY = "vidalife_claves_personal_v1";
+    const CLAVES_LOCAL_KEY = "vidalife_claves_personal_v1";
+    const LOGO_URL = "https://www.image2url.com/r2/default/images/1796253289503-8851a3bf-d3b7-421e-b26d-e586d39b559f.png";
 
-    const PERSONAL_BASE = [
-      { nombre: "Cesar Augusto Centeno Hernandez", documento: "002591004", codigo: "C1", claveInicial: "0025" },
-      { nombre: "CARLA DEL VALLE GUAINA ROJAS", documento: "004274997", codigo: "C2", claveInicial: "0042" },
-      { nombre: "Ronny Jose Naranjo Castillo", documento: "005315406", codigo: "P10", claveInicial: "0053" },
-      { nombre: "OSCAR EDUARDO RAMIREZ PALOMINO", documento: "71260841", codigo: "P50", claveInicial: "7126" },
-      { nombre: "Luis Rivero Gonzales", documento: "004591781", codigo: "M1", claveInicial: "0045" },
-      { nombre: "Miguel Steven Pérez Bedón", documento: "72534273", codigo: "V1", claveInicial: "7253" },
-      { nombre: "Diego Adrian Oré Ñiquen", documento: "70487631", codigo: "P60", claveInicial: "7048" }
-    ];
+    const PERSONAL_BASE = {
+      "0025": {
+        codigo: "C1",
+        documento: "002591004",
+        nombres: "Cesar Augusto Centeno Hernandez"
+      },
+      "0042": {
+        codigo: "C2",
+        documento: "004274997",
+        nombres: "Carla del Valle Guaina Rojas"
+      },
+      "0053": {
+        codigo: "P10",
+        documento: "005315406",
+        nombres: "Ronny Jose Naranjo Castillo"
+      },
+      "7126": {
+        codigo: "P50",
+        documento: "71260841",
+        nombres: "Oscar Eduardo Ramirez Palomino"
+      },
+      "0045": {
+        codigo: "M1",
+        documento: "004591781",
+        nombres: "Luis Rivero Gonzales"
+      },
+      "7253": {
+        codigo: "V1",
+        documento: "72534273",
+        nombres: "Miguel Steven Pérez Bedón"
+      },
+      "7048": {
+        codigo: "P60",
+        documento: "70487631",
+        nombres: "Diego Adrian Oré Ñiquen"
+      }
+    };
 
+    let PERSONAL_AUTORIZADO = {};
     let usuarioActual = null;
-    let streamCamara = null;
-    let selfieBase64Actual = "";
-    let gpsActual = { lat: "", lng: "", precision: "" };
 
-    function normalizarTexto(v) {
-      return String(v || "").trim().toUpperCase();
+    function normalizarClave(valor) {
+      return String(valor || "").trim().toUpperCase();
     }
 
-    function normalizarDoc(v) {
-      return String(v || "").replace(/^'+/, "").trim();
+    function normalizarCodigo(valor) {
+      return String(valor || "").trim().toUpperCase();
     }
 
-    function formatearFechaLima(dateObj) {
-      const d = dateObj || new Date();
-      const pad = (n) => String(n).padStart(2, "0");
-      return (
-        `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ` +
-        `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
-      );
-    }
-
-    function actualizarReloj() {
-      const el = document.getElementById("relojVivo");
-      if (el) el.textContent = formatearFechaLima(new Date());
-    }
-    setInterval(actualizarReloj, 1000);
-    actualizarReloj();
-
-    function mostrarAlerta(idEl, mensaje, esError) {
-      const el = document.getElementById(idEl);
-      if (!el) return;
-      el.textContent = mensaje;
-      el.className = "alerta " + (esError ? "error" : "ok");
-    }
-
-    function ocultarAlerta(idEl) {
-      const el = document.getElementById(idEl);
-      if (!el) return;
-      el.className = "alerta";
-      el.textContent = "";
+    function normalizarDoc(valor) {
+      return String(valor || "").trim().replace(/\s+/g, "").toUpperCase();
     }
 
     function leerClavesLocales() {
       try {
-        const raw = localStorage.getItem(CLAVES_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
+        const raw = localStorage.getItem(CLAVES_LOCAL_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
       } catch (e) {
         return {};
       }
     }
 
     function guardarClaveLocal(codigo, nuevaClave) {
+      const mapa = leerClavesLocales();
+      mapa[normalizarCodigo(codigo)] = normalizarClave(nuevaClave);
       try {
-        const mapa = leerClavesLocales();
-        mapa[normalizarTexto(codigo)] = normalizarTexto(nuevaClave);
-        localStorage.setItem(CLAVES_STORAGE_KEY, JSON.stringify(mapa));
+        localStorage.setItem(CLAVES_LOCAL_KEY, JSON.stringify(mapa));
       } catch (e) {}
     }
 
+    function reconstruirMapaAcceso(mapaClavesPorCodigo) {
+      const clavesMap = mapaClavesPorCodigo || {};
+      const nuevoMapa = {};
+
+      Object.keys(PERSONAL_BASE).forEach((claveInicial) => {
+        const personaBase = PERSONAL_BASE[claveInicial];
+        const cod = normalizarCodigo(personaBase.codigo);
+        const claveActiva = normalizarClave(clavesMap[cod] || claveInicial);
+        nuevoMapa[claveActiva] = Object.assign({}, personaBase, { claveActual: claveActiva });
+      });
+
+      PERSONAL_AUTORIZADO = nuevoMapa;
+    }
+
+    reconstruirMapaAcceso(leerClavesLocales());
+
+    function resolverUsuarioPorClave(claveIngresada) {
+      const claveNorm = normalizarClave(claveIngresada);
+      if (!claveNorm) return null;
+
+      const locales = leerClavesLocales();
+      reconstruirMapaAcceso(locales);
+
+      if (PERSONAL_AUTORIZADO[claveNorm]) {
+        return PERSONAL_AUTORIZADO[claveNorm];
+      }
+
+      const codigos = Object.keys(locales);
+      for (let i = 0; i < codigos.length; i++) {
+        const cod = normalizarCodigo(codigos[i]);
+        if (normalizarClave(locales[cod]) === claveNorm) {
+          const baseEntry = Object.values(PERSONAL_BASE).find(
+            (p) => normalizarCodigo(p.codigo) === cod
+          );
+          if (baseEntry) {
+            return Object.assign({}, baseEntry, { claveActual: claveNorm });
+          }
+        }
+      }
+      return null;
+    }
+
     async function sincronizarClavesDesdeServidor() {
+      const locales = leerClavesLocales();
+      reconstruirMapaAcceso(locales);
+
+      if (!API_URL) return;
       try {
-        const resp = await fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now(), {
-          method: "GET",
-          cache: "no-store"
-        });
+        const resp = await fetch(API_URL, { method: "GET", cache: "no-store" });
         if (!resp.ok) return;
-        const json = await resp.json();
-        if (json && json.claves && typeof json.claves === "object") {
-          const mapa = leerClavesLocales();
-          Object.keys(json.claves).forEach((cod) => {
-            if (json.claves[cod]) {
-              mapa[normalizarTexto(cod)] = normalizarTexto(json.claves[cod]);
+        const data = await resp.json();
+        if (data && data.status === "ok" && data.claves && typeof data.claves === "object") {
+          const servidorNormalizado = {};
+          Object.keys(data.claves).forEach((cod) => {
+            const cNorm = normalizarCodigo(cod);
+            const vNorm = normalizarClave(data.claves[cod]);
+            if (cNorm && vNorm) {
+              servidorNormalizado[cNorm] = vNorm;
             }
           });
-          localStorage.setItem(CLAVES_STORAGE_KEY, JSON.stringify(mapa));
+          const combinadas = Object.assign({}, locales, servidorNormalizado);
+          try {
+            localStorage.setItem(CLAVES_LOCAL_KEY, JSON.stringify(combinadas));
+          } catch (e) {}
+          reconstruirMapaAcceso(combinadas);
         }
       } catch (e) {}
     }
 
-    function obtenerClaveVigente(persona) {
-      const mapa = leerClavesLocales();
-      const cod = normalizarTexto(persona.codigo);
-      return mapa[cod] || normalizarTexto(persona.claveInicial);
+    function activarRespaldoLogo() {
+      const img = document.getElementById("companyLogo");
+      const fallback = document.getElementById("logoFallback");
+      if (img) img.style.display = "none";
+      if (fallback) fallback.style.display = "flex";
+    }
+
+    (function initLogo() {
+      const img = document.getElementById("companyLogo");
+      if (img && img.src !== LOGO_URL) {
+        img.src = LOGO_URL;
+      }
+    })();
+
+    function actualizarReloj() {
+      const ahora = new Date();
+      const opcionesFecha = {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      };
+      const fechaTexto = ahora.toLocaleDateString("es-PE", opcionesFecha);
+      document.getElementById("fechaActual").textContent =
+        fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+      document.getElementById("horaActual").textContent = ahora.toLocaleTimeString("es-PE");
+    }
+
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+
+    function mostrarAlerta(elementoId, mensaje, esError) {
+      const el = document.getElementById(elementoId);
+      el.textContent = mensaje;
+      el.className = "alerta " + (esError ? "err" : "ok");
+    }
+
+    function limpiarAlerta(elementoId) {
+      const el = document.getElementById(elementoId);
+      el.textContent = "";
+      el.className = "alerta";
+    }
+
+    function obtenerUbicacionSilenciosa() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve({ lat: "", lng: "", precision: "", estado: "no_soportado" });
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            resolve({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              precision: pos.coords.accuracy,
+              estado: "ok"
+            });
+          },
+          () => {
+            resolve({ lat: "", lng: "", precision: "", estado: "no_disponible" });
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 8000,
+            maximumAge: 0
+          }
+        );
+      });
+    }
+
+    async function capturarSelfieSilenciosa() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return { fotoDataUrl: "", estado: "no_soportada" };
+      }
+
+      let stream = null;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 480 } },
+          audio: false
+        });
+
+        const video = document.getElementById("videoCaptura");
+        const canvas = document.getElementById("canvasCaptura");
+        video.srcObject = stream;
+
+        await new Promise((resolve) => {
+          if (video.readyState >= 2) {
+            resolve();
+          } else {
+            video.onloadedmetadata = () => resolve();
+          }
+        });
+
+        await video.play();
+        await new Promise((resolve) => setTimeout(resolve, 250));
+
+        const size = 320;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+
+        const vw = video.videoWidth || size;
+        const vh = video.videoHeight || size;
+        const side = Math.min(vw, vh);
+        const sx = (vw - side) / 2;
+        const sy = (vh - side) / 2;
+
+        ctx.save();
+        ctx.translate(size, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, sx, sy, side, side, 0, 0, size, size);
+        ctx.restore();
+
+        const fotoDataUrl = canvas.toDataURL("image/jpeg", 0.65);
+        return { fotoDataUrl, estado: "ok" };
+      } catch (e) {
+        return { fotoDataUrl: "", estado: "no_disponible" };
+      } finally {
+        if (stream) {
+          stream.getTracks().forEach((track) => track.stop());
+        }
+      }
     }
 
     function leerRegistrosLocales() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
         return [];
       }
     }
 
-    function guardarRegistroLocal(reg) {
+    function guardarRegistroLocal(registro) {
+      const lista = leerRegistrosLocales();
+      lista.unshift(registro);
       try {
-        const lista = leerRegistrosLocales();
-        lista.unshift(reg);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista.slice(0, 150)));
-      } catch (e) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+      } catch (e) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista.slice(0, 15)));
+      }
     }
 
-    function renderizarTablaPropia(persona, registros) {
-      const tbody = document.getElementById("tbodyMisMarcaciones");
-      if (!tbody || !persona) return;
-      const docTarget = normalizarDoc(persona.documento);
-      const propios = (registros || []).filter(
-        (r) => normalizarDoc(r.documento) === docTarget
-      );
+    async function enviarAGoogleSheets(registro) {
+      if (!API_URL) return false;
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(registro)
+      });
+      return resp !== null;
+    }
+
+    function escaparHtml(texto) {
+      return String(texto || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderizarTablaPropia(usuario, registros) {
+      const tbody = document.getElementById("cuerpoTabla");
+      if (!usuario) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="vacio">Ingresa tu clave para ver tus marcaciones.</td>
+          </tr>`;
+        return;
+      }
+
+      const docLimpio = normalizarDoc(usuario.documento);
+      const propios = registros.filter((r) => normalizarDoc(r.documento) === docLimpio);
 
       if (propios.length === 0) {
-        tbody.innerHTML =
-          '<tr><td colspan="3" style="text-align:center; color:#64748B;">Aún no tienes marcaciones registradas en este equipo.</td></tr>';
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="vacio">Aún no tienes marcaciones registradas para el documento ${escaparHtml(docLimpio)}.</td>
+          </tr>`;
         return;
       }
 
       tbody.innerHTML = propios
         .map((r) => {
-          const esEntrada = normalizarTexto(r.tipo) === "ENTRADA";
-          const claseBadge = esEntrada ? "badge-entrada" : "badge-salida";
+          const claseBadge = r.tipo === "SALIDA" ? "badge-salida" : "badge-entrada";
+          const celdaFoto = r.fotoDataUrl && r.fotoDataUrl.startsWith("data:image/")
+            ? `<img class="selfie-thumb" src="${r.fotoDataUrl}" alt="Selfie ${escaparHtml(r.codigo)}" />`
+            : `<span style="color:#556582;font-size:0.75rem;">--</span>`;
+
           return `
             <tr>
-              <td><span class="badge ${claseBadge}">${r.tipo}</span></td>
-              <td>${r.fechaHora}</td>
-              <td>${r.enviado ? "Sincronizado" : "Guardado"}</td>
-            </tr>
-          `;
+              <td>${celdaFoto}</td>
+              <td><strong>${escaparHtml(r.codigo)}</strong></td>
+              <td>${escaparHtml(r.documento)}</td>
+              <td>${escaparHtml(r.nombres)}</td>
+              <td><span class="badge ${claseBadge}">${escaparHtml(r.tipo)}</span></td>
+              <td>${escaparHtml(r.fechaHora)}</td>
+            </tr>`;
         })
         .join("");
     }
 
-    async function iniciarCamara() {
-      const video = document.getElementById("videoCamara");
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-      try {
-        streamCamara = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 480 } },
-          audio: false
-        });
-        video.srcObject = streamCamara;
-      } catch (e) {}
+    function abrirSesionUsuario(datosUsuario) {
+      usuarioActual = datosUsuario;
+
+      document.getElementById("datoNombre").textContent = datosUsuario.nombres;
+      document.getElementById("datoDocumento").textContent = datosUsuario.documento;
+      document.getElementById("datoCodigo").textContent = datosUsuario.codigo;
+      document.getElementById("badgeCodigo").textContent = "COD: " + datosUsuario.codigo;
+
+      limpiarAlerta("alertaClave");
+      limpiarAlerta("alertaMarcacion");
+      document.getElementById("tipoMarcacion").value = "ENTRADA";
+
+      document.getElementById("pantallaClave").classList.add("oculto");
+      document.getElementById("pantallaMarcacion").classList.remove("oculto");
+      document.getElementById("pantallaConsulta").classList.remove("oculto");
+
+      renderizarTablaPropia(usuarioActual, leerRegistrosLocales());
     }
 
-    function detenerCamara() {
-      if (streamCamara) {
-        streamCamara.getTracks().forEach((t) => t.stop());
-        streamCamara = null;
+    function cerrarSesionUsuario() {
+      usuarioActual = null;
+      document.getElementById("clavePersonal").value = "";
+      limpiarAlerta("alertaMarcacion");
+      document.getElementById("pantallaMarcacion").classList.add("oculto");
+      document.getElementById("pantallaConsulta").classList.add("oculto");
+      document.getElementById("pantallaClave").classList.remove("oculto");
+      renderizarTablaPropia(null, []);
+    }
+
+    document.getElementById("formClave").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const claveIngresada = normalizarClave(document.getElementById("clavePersonal").value);
+
+      let encontrado = resolverUsuarioPorClave(claveIngresada);
+
+      if (!encontrado && API_URL) {
+        try {
+          await Promise.race([
+            sincronizarClavesDesdeServidor(),
+            new Promise((resolve) => setTimeout(resolve, 3500))
+          ]);
+          encontrado = resolverUsuarioPorClave(claveIngresada);
+        } catch (_) {}
       }
-    }
 
-    function capturarFotoDesdeVideo() {
-      const video = document.getElementById("videoCamara");
-      const canvas = document.getElementById("canvasSelfie");
-      const preview = document.getElementById("previewSelfie");
-      if (!video || !video.videoWidth) return "";
-
-      const ancho = 360;
-      const alto = Math.round((video.videoHeight / video.videoWidth) * ancho) || 360;
-      canvas.width = ancho;
-      canvas.height = alto;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(video, 0, 0, ancho, alto);
-
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
-      selfieBase64Actual = dataUrl;
-      preview.src = dataUrl;
-      preview.style.display = "block";
-      return dataUrl;
-    }
-
-    function iniciarGps() {
-      const estado = document.getElementById("estadoGps");
-      if (!navigator.geolocation) {
-        if (estado) estado.textContent = "GPS no disponible en este navegador.";
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          gpsActual = {
-            lat: Number(pos.coords.latitude.toFixed(6)),
-            lng: Number(pos.coords.longitude.toFixed(6)),
-            precision: Math.round(pos.coords.accuracy || 0)
-          };
-          if (estado) {
-            estado.textContent = `GPS listo (${gpsActual.lat}, ${gpsActual.lng} • ±${gpsActual.precision}m)`;
-          }
-        },
-        () => {
-          if (estado) estado.textContent = "Sin permiso de GPS (puedes marcar asistencia igual).";
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
-      );
-    }
-
-    function abrirSesionUsuario(persona) {
-      usuarioActual = persona;
-      ocultarAlerta("alertaLogin");
-      ocultarAlerta("alertaMarcacion");
-      document.getElementById("cardLogin").classList.add("hidden");
-      document.getElementById("panelAsistencia").classList.remove("hidden");
-      document.getElementById("lblNombre").textContent = persona.nombre;
-      document.getElementById("lblDetalle").textContent =
-        `Código: ${persona.codigo} | Doc: ${persona.documento}`;
-
-      renderizarTablaPropia(persona, leerRegistrosLocales());
-      iniciarCamara();
-      iniciarGps();
-    }
-
-    async function intentarLogin() {
-      const input = document.getElementById("inputClave");
-      const claveIngresada = normalizarTexto(input.value);
-      if (!claveIngresada) {
-        mostrarAlerta("alertaLogin", "Por favor ingresa tu clave de acceso.", true);
+      if (!encontrado) {
+        mostrarAlerta("alertaClave", "Clave personal no válida. Verifica tu clave e inténtalo de nuevo.", true);
         return;
       }
 
-      let encontrada = PERSONAL_BASE.find(
-        (p) => obtenerClaveVigente(p) === claveIngresada
-      );
+      abrirSesionUsuario(encontrado);
+      sincronizarClavesDesdeServidor();
+    });
 
-      if (!encontrada) {
-        await sincronizarClavesDesdeServidor();
-        encontrada = PERSONAL_BASE.find(
-          (p) => obtenerClaveVigente(p) === claveIngresada
-        );
-      }
-
-      if (!encontrada) {
-        mostrarAlerta("alertaLogin", "Clave incorrecta. Verifica e inténtalo de nuevo.", true);
-        return;
-      }
-
-      input.value = "";
-      abrirSesionUsuario(encontrada);
+    function mostrarMensajeModal(texto, esError) {
+      const box = document.getElementById("msgCambioClave");
+      box.textContent = texto;
+      box.style.display = "block";
+      box.style.background = esError ? "#fee2e2" : "#dcfce7";
+      box.style.color = esError ? "#991b1b" : "#166534";
     }
 
-    async function registrarMarcacion(tipo) {
-      if (!usuarioActual) return;
-      const btnE = document.getElementById("btnEntrada");
-      const btnS = document.getElementById("btnSalida");
-      btnE.disabled = true;
-      btnS.disabled = true;
-
-      try {
-        const foto = selfieBase64Actual || capturarFotoDesdeVideo();
-        const fechaHora = formatearFechaLima(new Date());
-        const payload = {
-          id: "VLI-" + Date.now(),
-          codigo: usuarioActual.codigo,
-          documento: usuarioActual.documento,
-          nombres: usuarioActual.nombre,
-          tipo: tipo,
-          fechaHora: fechaHora,
-          fotoBase64: foto || "",
-          gpsLat: gpsActual.lat,
-          gpsLng: gpsActual.lng,
-          gpsPrecision: gpsActual.precision
-        };
-
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-
-        guardarRegistroLocal({
-          id: payload.id,
-          codigo: payload.codigo,
-          documento: payload.documento,
-          tipo: payload.tipo,
-          fechaHora: payload.fechaHora,
-          enviado: true
-        });
-
-        renderizarTablaPropia(usuarioActual, leerRegistrosLocales());
-        mostrarAlerta(
-          "alertaMarcacion",
-          `¡${tipo} registrada correctamente a las ${fechaHora}!`,
-          false
-        );
-      } catch (err) {
-        mostrarAlerta(
-          "alertaMarcacion",
-          "No se pudo conectar con el servidor. Verifica tu internet e inténtalo de nuevo.",
-          true
-        );
-      } finally {
-        btnE.disabled = false;
-        btnS.disabled = false;
-      }
-    }
-
-    async function guardarCambioClave() {
-      if (!usuarioActual) return;
-      const nueva = normalizarTexto(document.getElementById("inputNuevaClave").value);
-      if (nueva.length < 4) {
-        mostrarAlerta("alertaClave", "La nueva clave debe tener al menos 4 caracteres.", true);
+    function abrirModalClave() {
+      if (!usuarioActual || !usuarioActual.codigo) {
+        mostrarAlerta("alertaMarcacion", "Primero debes ingresar con tu clave personal.", true);
         return;
       }
-
-      const ocupadoPorOtro = PERSONAL_BASE.some(
-        (p) =>
-          p.codigo !== usuarioActual.codigo &&
-          obtenerClaveVigente(p) === nueva
-      );
-      if (ocupadoPorOtro) {
-        mostrarAlerta("alertaClave", "Esa clave ya está en uso por otro compañero. Elige otra.", true);
-        return;
-      }
-
-      guardarClaveLocal(usuarioActual.codigo, nueva);
+      document.getElementById("lblTrabajadorClave").textContent =
+        "Trabajador: " + usuarioActual.nombres + " (" + usuarioActual.codigo + ")";
       document.getElementById("inputNuevaClave").value = "";
-      mostrarAlerta(
-        "alertaClave",
-        `¡Clave actualizada a "${nueva}"! Úsala en tu próximo ingreso.`,
-        false
-      );
+      document.getElementById("inputConfirmarClave").value = "";
+      document.getElementById("msgCambioClave").style.display = "none";
+      document.getElementById("modalCambiarClave").style.display = "flex";
+      document.getElementById("inputNuevaClave").focus();
+    }
+
+    function cerrarModalClave() {
+      document.getElementById("modalCambiarClave").style.display = "none";
+    }
+
+    document.getElementById("btnCambiarClave").addEventListener("click", (e) => {
+      e.preventDefault();
+      abrirModalClave();
+    });
+
+    document.getElementById("btnCerrarSesion").addEventListener("click", () => {
+      cerrarSesionUsuario();
+    });
+
+    document.getElementById("btnCancelarClave").addEventListener("click", cerrarModalClave);
+
+    document.getElementById("btnGuardarClave").addEventListener("click", async () => {
+      if (!usuarioActual || !usuarioActual.codigo) {
+        mostrarMensajeModal("No se detectó el trabajador activo.", true);
+        return;
+      }
+
+      const nueva = normalizarClave(document.getElementById("inputNuevaClave").value);
+      const conf = normalizarClave(document.getElementById("inputConfirmarClave").value);
+
+      if (nueva.length < 4) {
+        mostrarMensajeModal("La nueva clave debe tener al menos 4 caracteres.", true);
+        return;
+      }
+      if (nueva !== conf) {
+        mostrarMensajeModal("Las claves no coinciden. Revísalas e inténtalo de nuevo.", true);
+        return;
+      }
+
+      const btn = document.getElementById("btnGuardarClave");
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      const codigoActivo = normalizarCodigo(usuarioActual.codigo);
+      guardarClaveLocal(codigoActivo, nueva);
+      const mapaActual = leerClavesLocales();
+      mapaActual[codigoActivo] = nueva;
+      reconstruirMapaAcceso(mapaActual);
+      usuarioActual.claveActual = nueva;
 
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
+        await fetch(API_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             accion: "cambiarClave",
-            codigo: usuarioActual.codigo,
+            codigo: codigoActivo,
             nuevaClave: nueva
           })
         });
-      } catch (e) {}
-    }
-
-    document.getElementById("btnIngresar").addEventListener("click", intentarLogin);
-    document.getElementById("inputClave").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") intentarLogin();
-    });
-
-    document.getElementById("btnCapturarSelfie").addEventListener("click", () => {
-      const f = capturarFotoDesdeVideo();
-      if (f) {
-        mostrarAlerta("alertaMarcacion", "Selfie capturada lista para tu marcación.", false);
-      } else {
-        mostrarAlerta("alertaMarcacion", "No se detectó cámara activa en este momento.", true);
+        mostrarMensajeModal("Clave actualizada y guardada de forma permanente.", false);
+      } catch (e) {
+        mostrarMensajeModal("Clave guardada en este teléfono; se sincronizará al haber conexión.", false);
       }
+
+      btn.disabled = false;
+      btn.textContent = "Guardar clave";
+      setTimeout(cerrarModalClave, 1200);
     });
 
-    document.getElementById("btnEntrada").addEventListener("click", () => registrarMarcacion("ENTRADA"));
-    document.getElementById("btnSalida").addEventListener("click", () => registrarMarcacion("SALIDA"));
+    document.getElementById("formAsistencia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!usuarioActual) {
+        mostrarAlerta("alertaMarcacion", "Primero debes ingresar con tu clave personal.", true);
+        return;
+      }
+      const btn = document.getElementById("btnRegistrar");
+      const tipo = document.getElementById("tipoMarcacion").value;
 
-    document.getElementById("btnToggleClave").addEventListener("click", () => {
-      document.getElementById("boxCambioClave").classList.toggle("hidden");
-      ocultarAlerta("alertaClave");
-    });
+      btn.disabled = true;
+      btn.textContent = "Registrando...";
 
-    document.getElementById("btnGuardarClave").addEventListener("click", guardarCambioClave);
+      const [gps, selfie] = await Promise.all([
+        obtenerUbicacionSilenciosa(),
+        capturarSelfieSilenciosa()
+      ]);
 
-    document.getElementById("btnLimpiarHistorial").addEventListener("click", () => {
-      if (!usuarioActual) return;
-      const docActual = normalizarDoc(usuarioActual.documento);
-      const restantes = leerRegistrosLocales().filter(
-        (r) => normalizarDoc(r.documento) !== docActual
-      );
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(restantes));
-      } catch (e) {}
-      renderizarTablaPropia(usuarioActual, restantes);
+      const ahora = new Date();
+      const fechaHora = `${ahora.toLocaleDateString("es-PE")} ${ahora.toLocaleTimeString("es-PE")}`;
+
+      const registro = {
+        id: "REG-" + ahora.getTime(),
+        codigo: usuarioActual.codigo,
+        documento: usuarioActual.documento,
+        nombres: usuarioActual.nombres,
+        tipo,
+        fechaHora,
+        timestampIso: ahora.toISOString(),
+        gpsLat: gps.lat,
+        gpsLng: gps.lng,
+        gpsPrecision: gps.precision,
+        gpsEstado: gps.estado,
+        fotoBase64: selfie.fotoDataUrl,
+        fotoEstado: selfie.estado,
+        fotoDataUrl: selfie.fotoDataUrl
+      };
+
+      guardarRegistroLocal(registro);
+
+      let sincronizado = false;
+      if (API_URL) {
+        try {
+          sincronizado = await enviarAGoogleSheets(registro);
+        } catch (err) {
+          sincronizado = false;
+        }
+      }
+
+      renderizarTablaPropia(usuarioActual, leerRegistrosLocales());
+
+      const msgExtra = API_URL
+        ? (sincronizado ? " y enviada a la hoja." : " (guardada en el equipo; sin conexión con la hoja).")
+        : ".";
+
       mostrarAlerta(
         "alertaMarcacion",
-        "Vista limpia en este teléfono (tus registros siguen guardados en la hoja de Google).",
+        `${tipo} registrada para ${usuarioActual.nombres} (${usuarioActual.documento} · ${usuarioActual.codigo}) a las ${ahora.toLocaleTimeString("es-PE")}${msgExtra}`,
         false
       );
+
+      btn.disabled = false;
+      btn.textContent = "Registrar Marcación";
     });
 
-    document.getElementById("btnCerrarSesion").addEventListener("click", () => {
-      detenerCamara();
-      usuarioActual = null;
-      selfieBase64Actual = "";
-      document.getElementById("previewSelfie").style.display = "none";
-      document.getElementById("panelAsistencia").classList.add("hidden");
-      document.getElementById("cardLogin").classList.remove("hidden");
+    window.addEventListener("load", () => {
+      sincronizarClavesDesdeServidor();
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
     });
-
-    sincronizarClavesDesdeServidor();
   </script>
 </body>
 </html>
